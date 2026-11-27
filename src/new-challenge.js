@@ -1,5 +1,6 @@
 export const previousChallengeId = 'modal_new_challenge_v2';
 export const challengeDetailsId = 'modal_new_challenge_details';
+export const pickedChallengeDetailsId = 'modal_picked_challenge_details';
 export const newChallengeId = 'modal_new_challenge_v3';
 
 export const difficultyChoices = [
@@ -20,9 +21,9 @@ function menu(custom_id, choices, placeholder, selected) {
   };
 }
 
-export function challengeDetailsModal(categories, draft = {}) {
+export function challengeDetailsModal(category, fingerprint, draft = {}) {
   return {
-    custom_id: challengeDetailsId,
+    custom_id: pickedChallengeDetailsId + ':' + fingerprint,
     title: 'New CTF Challenge (1 of 2)',
     components: [
       {
@@ -30,7 +31,7 @@ export function challengeDetailsModal(categories, draft = {}) {
         component: { type: 4, custom_id: 'title', style: 1, required: true, max_length: 80,
           placeholder: 'e.g. Sample Challenge', ...(draft.title && { value: draft.title }) },
       },
-      { type: 18, label: 'Category', component: menu('category', categories, 'Select a category', draft.category) },
+      { type: 10, content: '**Category**\n' + category },
       {
         type: 18, label: 'Custom Tags',
         description: 'Separate tags with commas. Use up to 4 tags, or 5 for Misc. Each tag can have 40 characters.',

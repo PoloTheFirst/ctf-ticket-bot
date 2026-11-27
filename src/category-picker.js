@@ -21,3 +21,25 @@ export async function showCategoryPicker(env, interaction, userId, draft) {
   }
   await updateInteractionReply(env, interaction, message);
 }
+
+
+// The picker message accompanies the modal submit. A fingerprint fits Discord's
+// custom ID limit and still resolves the same category if the menu is reordered.
+export async function categoryFingerprint(category) {
+  const bytes = new TextEncoder().encode(category);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+export function readCategoryOptions(message, userId) {
+  if (!(message?.flags & 64)) return [];
+  const menu = message.components?.flatMap(row => row.components)
+    .find(component => component?.type === 3 && component.custom_id === 'new_category:' + userId);
+  return menu?.options?.map(option => option.value) || [];
+}
+
+export async function resolvePickedCategory(message, userId, fingerprint) {
+  const categories = readCategoryOptions(message, userId);
+  const fingerprints = await Promise.all(categories.map(categoryFingerprint));
+  return categories[fingerprints.indexOf(fingerprint)];
+}

@@ -7,8 +7,8 @@ import {
 
 import { publishedChallenges, showPicker } from './catalog.js';
 import { DISCORD_API, updateInteractionReply } from './discord.js';
-import { showCategoryPicker } from './category-picker.js';
-import { challengeDetailsId, challengeDetailsModal, draftMessage, newChallengeId, previousChallengeId, readDraft, submissionModal } from './new-challenge.js';
+import { categoryFingerprint, readCategoryOptions, resolvePickedCategory, showCategoryPicker } from './category-picker.js';
+import { challengeDetailsId, challengeDetailsModal, draftMessage, newChallengeId, pickedChallengeDetailsId, previousChallengeId, readDraft, submissionModal } from './new-challenge.js';
 import { precheckField } from './precheck.js';
 
 
@@ -520,9 +520,11 @@ export default {
     }
 
     const userId = getUserId(interaction);
-    const [action, owner] = customId.split(':');
+    const [action, detail] = customId.split(':');
+    const usesPickedCategory = action === pickedChallengeDetailsId;
+    const owner = usesPickedCategory ? undefined : detail;
     const opensNew = customId === 'ticket_type_select' && interaction.data.values?.[0] === 'new_challenge';
-    if (opensNew || [challengeDetailsId, newChallengeId, 'new_edit', 'new_retry', 'new_category', 'new_continue'].includes(action)) {
+    if (opensNew || [challengeDetailsId, pickedChallengeDetailsId, newChallengeId, 'new_edit', 'new_retry', 'new_category', 'new_continue'].includes(action)) {
       const privateReply = content => jsonResponse({ type: 4, data: { flags: 64, content } });
       if (!env.TICKET_GUILD_ID || interaction.guild_id !== env.TICKET_GUILD_ID || !userId || (owner && owner !== userId)) {
         return privateReply('Open your own ticket in the configured CTF server.');
@@ -536,18 +538,20 @@ export default {
             : { type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE, data: { flags: 64 } });
         }
         if (action === 'new_category') {
-          const menu = interaction.message?.components?.flatMap(row => row.components)
-            .find(component => component.custom_id === customId);
-          const categories = menu?.options?.map(option => option.value);
           const category = interaction.data.values?.[0];
-          if (categories?.includes(category)) {
-            return jsonResponse({ type: 9, data: challengeDetailsModal(categories, { ...draft, category }) });
+          if (readCategoryOptions(interaction.message, userId).includes(category)) {
+            const fingerprint = await categoryFingerprint(category);
+            return jsonResponse({ type: 9, data: challengeDetailsModal(category, fingerprint, draft || {}) });
           }
         }
         if (action === 'new_continue' && draft) return jsonResponse({ type: 9, data: submissionModal(userId) });
       }
-      if (interaction.type === InteractionType.MODAL_SUBMIT && action === challengeDetailsId) {
+      if (interaction.type === InteractionType.MODAL_SUBMIT && (usesPickedCategory || action === challengeDetailsId)) {
         const fields = getModalFields(interaction);
+        if (usesPickedCategory) {
+          fields.category = await resolvePickedCategory(interaction.message, userId, detail);
+          if (!fields.category) return privateReply('The selected category is unavailable. Open the category picker and choose again.');
+        }
         if (!fields.title || !fields.category) return privateReply('Enter a title and choose a category to start your ticket.');
         const data = draftMessage(fields, userId);
         return jsonResponse(draft ? { type: 7, data } : { type: 4, data: { ...data, flags: 64 } });

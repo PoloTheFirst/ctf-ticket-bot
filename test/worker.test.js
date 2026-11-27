@@ -202,14 +202,15 @@ const exampleCategories = ['Synthetic A', 'Misc', 'Synthetic B'];
 const details = { title: 'Synthetic test', category: 'Synthetic B', custom_tags: 'Maps, images',
   difficulty: difficulties[0], hint_mode: hintModes[0] };
 
-test('first page shows a title textbox, website categories and optional comma-separated tags', () => {
-  const rows = challengeDetailsModal(exampleCategories).components;
-  assert.deepEqual(rows.map(row => row.label), ['Challenge Title', 'Category', 'Custom Tags', 'Difficulty', 'Hints']);
+test('first page shows the picked category and optional comma-separated tags', () => {
+  const rows = challengeDetailsModal('Misc', 'fixture').components;
+  assert.deepEqual(rows.map(row => row.label), ['Challenge Title', undefined, 'Custom Tags', 'Difficulty', 'Hints']);
+  assert.deepEqual(rows[1], { type: 10, content: '**Category**\nMisc' });
   assert.equal(rows[0].component.type, 4);
   assert.equal(rows[2].component.type, 4);
   assert.equal(rows[2].component.required, false);
   assert.match(rows[2].description, /commas/);
-  for (const [row, choices] of [[rows[1], exampleCategories], [rows[3], difficulties], [rows[4], hintModes]]) {
+  for (const [row, choices] of [[rows[3], difficulties], [rows[4], hintModes]]) {
     assert.equal(row.component.type, 3);
     assert.equal(row.component.required, true);
     assert.equal(row.component.min_values, 1);
@@ -219,10 +220,20 @@ test('first page shows a title textbox, website categories and optional comma-se
 });
 
 async function firstPage(fields, message) {
-  const rows = challengeDetailsModal(exampleCategories).components.map(({ component: { type, custom_id } }) => ({
+  const picker = {
+    ...(message || {}),
+    flags: 64,
+    components: [...(message?.components || []), { type: 1, components: [{
+      type: 3, custom_id: 'new_category:author',
+      options: exampleCategories.map(value => ({ label: value, value })),
+    }] }],
+  };
+  const modal = await interact(3, 'new_category:author', author, {}, catalogEnv, [fields.category], 'test-guild', picker);
+  assert.equal(modal.type, 9);
+  const rows = modal.data.components.filter(row => row.component).map(({ component: { type, custom_id } }) => ({
     type: 18, component: { type, custom_id, ...(type === 3 ? { values: [fields[custom_id]] } : { value: fields[custom_id] || '' }) },
   }));
-  return interact(5, 'modal_new_challenge_details', author, rows, catalogEnv, [], 'test-guild', message);
+  return interact(5, modal.data.custom_id, author, rows, catalogEnv, [], 'test-guild', picker);
 }
 
 for (const [index, format] of ['N/A', 'ehekatl{}', 'Other{sample}', 'Format: ehekatl{}', 'ALT{Mixed-case 1}'].entries()) {
@@ -318,12 +329,12 @@ test('category outage defers privately, retries once, and offers Retry', async t
   assert.ok(calls.every(call => call.method === 'PATCH'));
 });
 
-test('category picker recovers from a 503 and opens a preselected modal without another read', async t => {
+test('category picker recovers from a 503 and carries Misc into the draft without another read', async t => {
   const calls = captureRequests(t);
   let reads = 0;
   t.mock.method(catalogEnv.CTF_SITE, 'fetch', async () => ++reads === 1
     ? new Response(null, { status: 503 })
-    : new Response('<ul><li>Misc</li></ul>', { headers: { 'Content-Type': 'text/html' } }));
+    : new Response('<ul><li>Crypto</li><li>Misc</li></ul>', { headers: { 'Content-Type': 'text/html' } }));
   class FixtureHTMLRewriter {
     on(selector, handler) {
       assert.equal(selector, '.journal-body ul.inventory > li');
@@ -331,10 +342,12 @@ test('category picker recovers from a 503 and opens a preselected modal without 
       return this;
     }
     transform(response) {
-      let end;
-      this.handler.element({ onEndTag: callback => { end = callback; } });
-      this.handler.text({ text: 'Misc' });
-      end();
+      for (const text of ['Crypto', 'Misc']) {
+        let end;
+        this.handler.element({ onEndTag: callback => { end = callback; } });
+        this.handler.text({ text });
+        end();
+      }
       return response;
     }
   }
@@ -346,7 +359,13 @@ test('category picker recovers from a 503 and opens a preselected modal without 
   const menu = picker.components[0].components[0];
   const modal = await interact(3, menu.custom_id, author, {}, catalogEnv, ['Misc'], 'test-guild', picker);
   assert.equal(modal.type, 9);
-  assert.equal(modal.data.components[1].component.options[0].default, true);
+  assert.equal(modal.data.components[1].content, '**Category**\nMisc');
+  assert.ok(modal.data.custom_id.length <= 100);
+  const fields = { ...details, category: 'Crypto' };
+  const saved = await interact(5, modal.data.custom_id, author, fields, catalogEnv, [], 'test-guild', picker);
+  assert.equal(saved.data.embeds[0].fields.find(field => field.name === 'Category').value, 'Misc');
+  const wrongOwner = await interact(5, modal.data.custom_id, reviewer, fields, catalogEnv, [], 'test-guild', picker);
+  assert.match(wrongOwner.data.content, /selected category is unavailable/);
   assert.equal(reads, 2);
   assert.equal(calls.length, 1);
 });
@@ -406,4 +425,9 @@ test('website readers reject redirects and restrict the catalog credential to th
     ['https://ehekatl-ctf.polo1st2023.workers.dev/', null],
     ['https://ehekatl-ctf.polo1st2023.workers.dev/api/ticket-challenges', 'Bearer test-catalog-key'],
   ]);
+});
+
+test('a details modal already open before deployment can still be saved', async () => {
+  const response = await interact(5, 'modal_new_challenge_details', author, { ...details, category: 'Misc' }, catalogEnv);
+  assert.equal(response.data.embeds[0].fields.find(field => field.name === 'Category').value, 'Misc');
 });
