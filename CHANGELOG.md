@@ -1,36 +1,35 @@
-## v1.1.0 (2026-11-28)
+## v1.1.1 (2026-11-28)
 
-# Use the Cloudflare website for ticket pickers
+# Restore both Discord challenge pickers
 
-Both Discord ticket pickers now use the Ehekatl CTF v2.0.0 production website.
+The ticket Worker can now read the production website from inside Cloudflare.
 
 ### Added
 
-- A regression test verifies the exact destination and credential handling for both website reads and rejects redirects.
+- The `CTF_SITE` HTTP service binding connects the ticket bot to the `ehekatl-ctf` Worker.
 
 ### Changed
 
-- The new-challenge form reads categories from the public Cloudflare homepage. The modification picker and submission check read the published catalog on the same origin.
+- Both website readers use the bound service. The homepage request is anonymous and the catalog request uses the existing dedicated bearer credential with redirects disabled.
 
 ### Fixed
 
-- Both readers now use one website origin so they move together when the site changes hosts.
+- Opening a new challenge form or requesting the published modification list could previously return an unavailable message even when the website was healthy.
 
 ### Removed
 
-- The previous website origin from active bot source and tests.
+- None.
 
 ### Tests
 
-- All 25 local tests passed. Synthetic Discord fixtures exercised a 28-entry picker over two pages, rejected a withdrawn selection before thread creation and checked reviewer access. The Worker dry-run build passed.
+- All 25 local tests passed, including a fixture for the bound service, redirect rejection, catalog pagination and stale selections. The Wrangler dry run included the website service binding.
 
 ### Verified
 
-- The Worker parser read all seven categories from raw production HTML. The catalog returned HTTP 401 anonymously and 18 unique records with IDs, titles and categories using the existing catalog credential.
-- Cloudflare routed all production traffic to ticket Worker version `ca09cb99-d370-44ea-95ee-ccbef42bac20`. The existing interactions endpoint answered its health check.
+- Production Worker `6e018dd3-e875-4486-a6df-00f9ff58bbd0` served both dropdowns in Discord. The new form showed all seven website categories. All 18 title and category pairs in the modification menu matched the authenticated published catalog in order.
 
 ### Known limitations
 
-- Discord delivery for this release was verified with fixtures. The production public support forum remains unconfigured.
+- The verification stopped at the dropdowns. The production public support forum remains unconfigured.
 
-**Git tag / package version: v1.1.0 / 1.1.0.**
+**Git tag / package version: v1.1.1 / 1.1.1.**
