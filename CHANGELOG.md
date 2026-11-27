@@ -1,38 +1,36 @@
-## v1.0.2 (2026-11-28)
+## v1.1.0 (2026-11-28)
 
-# Website categories and optional tags for new challenges
+# Use the Cloudflare website for ticket pickers
 
-Enter a challenge title, choose a website category and optionally add custom tags when opening a new review ticket.
+Both Discord ticket pickers now use the Ehekatl CTF v2.0.0 production website.
 
 ### Added
 
-- A Category dropdown populated from the public Ehekatl CTF Player journal, including categories with no published challenges.
-- An optional Custom Tags textbox. Separate tags with commas. Repeated tags and the selected category are removed. The website allows four custom tags, or five for Misc, with up to 40 characters each.
+- A regression test verifies the exact destination and credential handling for both website reads and rejects redirects.
 
 ### Changed
 
-- Challenge Title has its own textbox. The private review thread uses the title as its name and displays the category and custom tags in its summary.
-- The form uses two pages. Creators can edit the private draft before entering their attachment link and flag format.
+- The new-challenge form reads categories from the public Cloudflare homepage. The modification picker and submission check read the published catalog on the same origin.
 
 ### Fixed
 
-- None.
+- Both readers now use one website origin so they move together when the site changes hosts.
 
 ### Removed
 
-- The combined Challenge Title & Category field from new submissions.
+- The previous website origin from active bot source and tests.
 
 ### Tests
 
-- All 24 local tests passed. A local Workers runtime verified category extraction and rejection of unusable lists. The Wrangler dry-run build passed.
+- All 25 local tests passed. Synthetic Discord fixtures exercised a 28-entry picker over two pages, rejected a withdrawn selection before thread creation and checked reviewer access. The Worker dry-run build passed.
 
 ### Verified
 
-- Worker `7cbac628-d515-41ef-9221-713a453e896e` displayed all seven website categories in order. A synthetic Discord draft accepted blank tags and an edit with comma-separated tags. The final private ticket displayed the selected category and deduplicated tags, and all four pre-checks passed.
+- The Worker parser read all seven categories from raw production HTML. The catalog returned HTTP 401 anonymously and 18 unique records with IDs, titles and categories using the existing catalog credential.
+- Cloudflare routed all production traffic to ticket Worker version `ca09cb99-d370-44ea-95ee-ccbef42bac20`. The existing interactions endpoint answered its health check.
 
 ### Known limitations
 
-- The category picker needs the public homepage’s category inventory and supports up to 25 categories. A private retry is available if the list cannot be loaded.
-- The production public support forum remains unconfigured.
+- Discord delivery for this release was verified with fixtures. The production public support forum remains unconfigured.
 
-**Git tag / package version: v1.0.2 / 1.0.2.**
+**Git tag / package version: v1.1.0 / 1.1.0.**
