@@ -6,7 +6,8 @@ import {
 } from 'discord-interactions';
 
 import { publishedChallenges, showPicker } from './catalog.js';
-import { newChallengeId, newChallengeModal } from './new-challenge.js';
+import { websiteCategories } from './categories.js';
+import { challengeDetailsId, challengeDetailsModal, draftMessage, newChallengeId, previousChallengeId, readDraft, submissionModal } from './new-challenge.js';
 import { precheckField } from './precheck.js';
 
 const DISCORD_API = 'https://discord.com/api/v10';
@@ -134,8 +135,6 @@ function buildReviewerButtons(authorId, isChallenge) {
 
 function buildModal(ticketType) {
   const modals = {
-    new_challenge: newChallengeModal,
-
     modify_challenge: {
       custom_id: 'modal_modify_challenge',
       title: 'Modify Existing Challenge',
@@ -291,14 +290,16 @@ function buildModal(ticketType) {
 // Async Ticket Creation (runs inside ctx.waitUntil after immediate ACK)
 // ---------------------------------------------------------------------------
 
-async function handleTicketSubmission(env, interaction) {
+async function handleTicketSubmission(env, interaction, draft = null) {
   const [modalId, challengeId] = interaction.data.custom_id.split(':');
   const fields = getModalFields(interaction);
   const userId = getUserId(interaction);
   const username = getUsername(interaction);
   const reviewerPing = env.REVIEWER_ROLE_ID ? `<@&${env.REVIEWER_ROLE_ID}>` : '';
 
-  const isNew = modalId === newChallengeId || modalId === 'modal_new_challenge';
+  const structuredForm = modalId === newChallengeId || modalId === previousChallengeId;
+  const isNew = structuredForm || modalId === 'modal_new_challenge';
+  if (draft) Object.assign(fields, draft);
   const isChallenge = isNew || modalId === 'modal_modify_challenge';
   let thread;
 
@@ -310,7 +311,7 @@ async function handleTicketSubmission(env, interaction) {
     }
     if (isChallenge) {
       const prefix = isNew ? '[New]' : '[Edit]';
-      const threadName = `${prefix} ${fields.title_cat}`.slice(0, 100);
+      const threadName = `${prefix} ${draft ? draft.title : fields.title_cat}`.slice(0, 100);
 
       // 1. Create a Private Thread (type 12) in #challenge-review to prevent flag spoilers
       thread = await discordApi(env, `/channels/${env.CHALLENGE_REVIEW_CHANNEL_ID}/threads`, 'POST', {
@@ -321,9 +322,13 @@ async function handleTicketSubmission(env, interaction) {
       });
 
       const embedFields = [{ name: 'Author', value: `<@${userId}>`, inline: true }];
+      if (draft) {
+        embedFields.push({ name: 'Category', value: draft.category, inline: true });
+        if (draft.custom_tags) embedFields.push({ name: 'Custom Tags', value: draft.custom_tags });
+      }
       if (isNew) {
         embedFields.push({ name: 'Difficulty / Points', value: fields.difficulty, inline: true });
-        if (modalId === newChallengeId) {
+        if (structuredForm) {
           embedFields.push(
             { name: 'Attachment Folder Link (Google Drive)', value: fields.attachment_folder || 'Not provided' },
             { name: 'Flag Format', value: fields.flag_format },
@@ -406,6 +411,7 @@ async function handleTicketSubmission(env, interaction) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         content: `Your ticket is live: <#${thread.id}>`,
+        ...(draft && { embeds: [], components: [] }),
       }),
     });
   } catch (err) {
@@ -502,6 +508,40 @@ export default {
           },
         });
       }
+    }
+
+    const userId = getUserId(interaction);
+    const [action, owner] = customId.split(':');
+    const opensNew = customId === 'ticket_type_select' && interaction.data.values?.[0] === 'new_challenge';
+    if (opensNew || [challengeDetailsId, newChallengeId, 'new_edit', 'new_retry', 'new_continue'].includes(action)) {
+      const privateReply = content => jsonResponse({ type: 4, data: { flags: 64, content } });
+      if (!env.TICKET_GUILD_ID || interaction.guild_id !== env.TICKET_GUILD_ID || !userId || (owner && owner !== userId)) {
+        return privateReply('Open your own ticket in the configured CTF server.');
+      }
+      const draft = readDraft(interaction.message, userId);
+      if (interaction.type === InteractionType.MESSAGE_COMPONENT) {
+        if (opensNew || action === 'new_retry' || (action === 'new_edit' && draft)) {
+          try {
+            return jsonResponse({ type: 9, data: challengeDetailsModal(await websiteCategories(), draft || {}) });
+          } catch {
+            if (draft) return privateReply('The website categories are unavailable. Use Edit details again to retry.');
+            return jsonResponse({ type: 4, data: { flags: 64, content: 'The website categories are unavailable.',
+              components: [{ type: 1, components: [{ type: 2, style: 1, label: 'Retry', custom_id: 'new_retry:' + userId }] }] } });
+          }
+        }
+        if (action === 'new_continue' && draft) return jsonResponse({ type: 9, data: submissionModal(userId) });
+      }
+      if (interaction.type === InteractionType.MODAL_SUBMIT && action === challengeDetailsId) {
+        const fields = getModalFields(interaction);
+        if (!fields.title || !fields.category) return privateReply('Enter a title and choose a category to start your ticket.');
+        const data = draftMessage(fields, userId);
+        return jsonResponse(draft ? { type: 7, data } : { type: 4, data: { ...data, flags: 64 } });
+      }
+      if (interaction.type === InteractionType.MODAL_SUBMIT && action === newChallengeId && draft && owner === userId) {
+        ctx.waitUntil(handleTicketSubmission(env, interaction, draft));
+        return jsonResponse({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
+      }
+      return privateReply('This draft is unavailable. Run /ticket to start a new challenge.');
     }
 
     const opensCatalog = customId === 'ticket_type_select' && interaction.data.values?.[0] === 'modify_challenge';

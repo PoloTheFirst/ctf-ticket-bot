@@ -1,4 +1,4 @@
-import { difficultyChoices, hintChoices, newChallengeId } from './new-challenge.js';
+import { difficultyChoices, hintChoices, newChallengeId, previousChallengeId } from './new-challenge.js';
 
 // Return a Discord embed field. Check links as text so private URLs are never fetched.
 export function precheckField(ticketType, fields) {
@@ -10,7 +10,7 @@ export function precheckField(ticketType, fields) {
     if (!ok) passed = false;
   }
 
-  const isCurrentForm = ticketType === newChallengeId;
+  const isCurrentForm = ticketType === newChallengeId || ticketType === previousChallengeId;
   const link = (isCurrentForm ? fields.attachment_folder : fields.repo_link) || '';
   if (isCurrentForm && !link) {
     checks.push('✅ Optional attachment omitted.');

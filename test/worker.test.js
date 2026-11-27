@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import test from 'node:test';
 import worker from '../src/index.js';
+import { challengeDetailsModal } from '../src/new-challenge.js';
 
 const keys = generateKeyPairSync('ed25519');
 const env = {
@@ -32,10 +33,10 @@ function captureRequests(t) {
   return calls;
 }
 
-async function interact(type, customId, member, fields = {}, config = env, values = [], guildId = 'test-guild') {
+async function interact(type, customId, member, fields = {}, config = env, values = [], guildId = 'test-guild', message) {
   const background = [];
   const request = signedRequest({
-    type, member, guild_id: guildId, token: 'synthetic-token', channel_id: 'synthetic-thread',
+    type, member, message, guild_id: guildId, token: 'synthetic-token', channel_id: 'synthetic-thread',
     data: {
       custom_id: customId, values,
       components: Array.isArray(fields) ? fields : Object.entries(fields).map(([id, value]) =>
@@ -192,46 +193,62 @@ test('catalog errors are visible and other guilds cannot request the feed', asyn
 const difficulties = ['1 star / 50 pts', '2 stars / 100 pts', '3 stars / 200 pts', '4 stars / 300 pts', '5 stars / 500 pts'];
 const hintModes = ['Guided Hints', 'Independent Hints'];
 
-test('new challenge opens with two single-choice menus, an optional attachment and the flag sample', async () => {
-  const response = await interact(3, 'ticket_type_select', author, {}, env, ['new_challenge']);
-  assert.equal(response.type, 9);
-  const rows = response.data.components;
-  assert.deepEqual(rows.map(row => row.type), [18, 18, 18, 18, 18]);
-  assert.deepEqual(rows.map(row => row.label), [
-    'Challenge Title & Category', 'Difficulty', 'Attachment Folder Link (Google Drive)', 'Flag Format', 'Hints',
-  ]);
-  for (const [row, choices] of [[rows[1], difficulties], [rows[4], hintModes]]) {
-    const select = row.component;
-    assert.equal(select.type, 3);
-    assert.equal(select.required, true);
-    assert.equal(select.min_values, 1);
-    assert.equal(select.max_values, 1);
-    assert.deepEqual(select.options, choices.map(choice => ({ label: choice, value: choice })));
-  }
+const exampleCategories = ['Synthetic A', 'Misc', 'Synthetic B'];
+const details = { title: 'Synthetic test', category: 'Synthetic B', custom_tags: 'Maps, images',
+  difficulty: difficulties[0], hint_mode: hintModes[0] };
+
+test('first page shows a title textbox, website categories and optional comma-separated tags', () => {
+  const rows = challengeDetailsModal(exampleCategories).components;
+  assert.deepEqual(rows.map(row => row.label), ['Challenge Title', 'Category', 'Custom Tags', 'Difficulty', 'Hints']);
+  assert.equal(rows[0].component.type, 4);
+  assert.equal(rows[2].component.type, 4);
   assert.equal(rows[2].component.required, false);
-  assert.equal(rows[3].component.placeholder, 'Format: ehekatl{}');
-  assert.match(rows[3].description, /N\/A/);
+  assert.match(rows[2].description, /commas/);
+  for (const [row, choices] of [[rows[1], exampleCategories], [rows[3], difficulties], [rows[4], hintModes]]) {
+    assert.equal(row.component.type, 3);
+    assert.equal(row.component.required, true);
+    assert.equal(row.component.min_values, 1);
+    assert.equal(row.component.max_values, 1);
+    assert.deepEqual(row.component.options, choices.map(choice => ({ label: choice, value: choice })));
+  }
 });
+
+async function firstPage(fields, message) {
+  const rows = challengeDetailsModal(exampleCategories).components.map(({ component: { type, custom_id } }) => ({
+    type: 18, component: { type, custom_id, ...(type === 3 ? { values: [fields[custom_id]] } : { value: fields[custom_id] || '' }) },
+  }));
+  return interact(5, 'modal_new_challenge_details', author, rows, catalogEnv, [], 'test-guild', message);
+}
 
 for (const [index, format] of ['N/A', 'ehekatl{}', 'Other{sample}', 'Format: ehekatl{}', 'ALT{Mixed-case 1}'].entries()) {
   test('new challenge accepts ' + difficulties[index] + ' and posts its form values privately', async t => {
     const calls = captureRequests(t);
-    const { data: form } = await interact(3, 'ticket_type_select', author, {}, env, ['new_challenge']);
-    const entry = {
-      title_cat: 'Synthetic test', difficulty: difficulties[index], flag_format: format,
-      attachment_folder: index % 2 ? 'https://drive.google.com/drive/folders/synthetic' : '',
-      hint_mode: hintModes[index % 2],
-    };
-    const rows = form.components.map(({ component: { type, custom_id } }) => ({
-      type: 18, component: { type, custom_id, ...(type === 3 ? { values: [entry[custom_id]] } : { value: entry[custom_id] }) },
+    const fields = { ...details, difficulty: difficulties[index], hint_mode: hintModes[index % 2],
+      custom_tags: index % 2 ? ' MAPS, maps, ,  two   words, Synthetic B' : '' };
+    const { data: draft } = await firstPage(fields);
+    assert.equal(draft.flags, 64);
+    assert.deepEqual(calls, []);
+    const next = draft.components[0].components.find(button => button.label === 'Continue');
+    const form = await interact(3, next.custom_id, author, {}, catalogEnv, [], 'test-guild', draft);
+    assert.equal(form.type, 9);
+    const [attachment, flag] = form.data.components;
+    assert.equal(attachment.component.required, false);
+    assert.equal(flag.component.placeholder, 'Format: ehekatl{}');
+    assert.match(flag.description, /N\/A/);
+    const entry = { ...fields, flag_format: format, attachment_folder: index % 2 ? 'https://example.invalid/folder' : '' };
+    const rows = form.data.components.map(({ component: { type, custom_id } }) => ({
+      type: 18, component: { type, custom_id, value: entry[custom_id] },
     }));
-    const ack = await interact(5, form.custom_id, author, rows);
-    assert.deepEqual(ack, { type: 5, data: { flags: 64 } });
+    const ack = await interact(5, form.data.custom_id, author, rows, catalogEnv, [], 'test-guild', draft);
+    assert.deepEqual(ack, { type: 6 });
     assert.equal(calls[0].body.type, 12);
     assert.deepEqual(calls.map(call => new URL(call.url).hostname), ['discord.com', 'discord.com', 'discord.com']);
     const embed = calls[1].body.embeds[0];
     assert.equal(embed.title, '[New] Synthetic test');
     const summary = Object.fromEntries(embed.fields.map(({ name, value }) => [name, value]));
+    assert.equal(summary.Category, fields.category);
+    assert.equal(summary['Custom Tags'], index % 2 ? 'MAPS, two words' : undefined);
+    assert.deepEqual(calls[2].body.components, []);
     assert.equal(summary['Difficulty / Points'], difficulties[index]);
     assert.equal(summary['Attachment Folder Link (Google Drive)'], entry.attachment_folder || 'Not provided');
     assert.equal(summary['Flag Format'], format);
@@ -241,14 +258,62 @@ for (const [index, format] of ['N/A', 'ehekatl{}', 'Other{sample}', 'Format: ehe
   });
 }
 
-test('new challenge flags invalid score pair, attachment, flag shape and hint mode in the private checklist', async t => {
+test('in-flight v1.0.1 submission flags invalid score pair, attachment, flag shape and hint mode in the private checklist', async t => {
   const calls = captureRequests(t);
-  const { data: form } = await interact(3, 'ticket_type_select', author, {}, env, ['new_challenge']);
-  await interact(5, form.custom_id, author, {
+  await interact(5, 'modal_new_challenge_v2', author, {
     title_cat: 'Synthetic test', difficulty: '1 star / 500 pts', attachment_folder: 'file:///example',
     flag_format: 'missing-braces', hint_mode: 'Some text',
   });
   const result = calls[1].body.embeds[0].fields.at(-1);
   assert.equal(result.name, 'Pre-check needs attention');
   assert.equal(result.value.match(/❌/g).length, 4);
+});
+
+test('tag rules match the website and the creator can correct a private draft', async t => {
+  const calls = captureRequests(t);
+  for (const [category, custom_tags, allowed] of [
+    ['Synthetic B', '1, 2, 3, 4, 5', false], ['Misc', '1, 2, 3, 4, 5', true],
+    ['Misc', '1, 2, 3, 4, 5, 6', false], ['Misc', 'x'.repeat(41), false],
+    ['Misc', 'misc, MISC, ,', true], ['Misc', 'café, cafe\u0301', true],
+  ]) {
+    const { data: draft } = await firstPage({ ...details, category, custom_tags });
+    assert.equal(draft.components[0].components.some(b => b.label === 'Continue'), allowed);
+    if (!allowed) {
+      assert.match(draft.content, /up to/);
+      const edit = await firstPage({ ...details, custom_tags: '' }, draft);
+      assert.equal(edit.type, 7);
+      assert.ok(edit.data.components[0].components.some(b => b.label === 'Continue'));
+    }
+  }
+  assert.deepEqual(calls, []);
+});
+
+test('website failure offers a private retry and other guilds never fetch the categories', async t => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push(url);
+    assert.equal(url, 'https://ehekatl-ctf.vercel.app/');
+    assert.deepEqual(options.headers, { Accept: 'text/html' });
+    assert.equal(options.body, undefined);
+    return new Response(null, { status: 503 });
+  });
+  const denied = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['new_challenge'], 'other');
+  assert.equal(denied.data.flags, 64);
+  assert.deepEqual(calls, []);
+  const failed = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['new_challenge']);
+  assert.match(failed.data.content, /unavailable/);
+  const retry = failed.data.components[0].components[0];
+  assert.equal(retry.label, 'Retry');
+  assert.equal((await interact(3, retry.custom_id, author, {}, catalogEnv)).data.flags, 64);
+  assert.equal(calls.length, 2);
+});
+
+test('a final submission needs the creator’s private draft', async t => {
+  const calls = captureRequests(t);
+  const { data: draft } = await firstPage(details);
+  for (const [member, message] of [[reviewer, draft], [author, undefined], [author, { ...draft, flags: 0 }]]) {
+    const denied = await interact(5, 'modal_new_challenge_v3:author', member, {}, catalogEnv, [], 'test-guild', message);
+    assert.equal(denied.data.flags, 64);
+  }
+  assert.deepEqual(calls, []);
 });
