@@ -51,7 +51,7 @@ npm ci
 npm test
 ```
 
-2. Populate `CHALLENGE_REVIEW_CHANNEL_ID`, `PLATFORM_FORUM_CHANNEL_ID`, `REVIEWER_ROLE_ID`, and `PLATFORM_FAQ_URL` in `wrangler.toml`.
+2. Populate `TICKET_GUILD_ID`, `CHALLENGE_REVIEW_CHANNEL_ID`, `PLATFORM_FORUM_CHANNEL_ID`, `REVIEWER_ROLE_ID`, and `PLATFORM_FAQ_URL` in `wrangler.toml`.
 3. Create `.dev.vars` from `.dev.vars.example` with the user-provided Discord IDs/tokens (never commit `.dev.vars`).
 
 ## Step 4: Authenticate and Deploy to Cloudflare Workers `[Mixed: Auth + Codex Automated]`
@@ -90,3 +90,7 @@ If Codex hits any of the following during deployment, it should diagnose, patch,
 | `HTTP 400` creating ticket thread | Wrong channel type (`#challenge-review` must be Text; `#platform-tickets` must be Forum) | Detect channel type via Discord REST API `GET /channels/{id}`, warn user, or adapt routing logic if the user prefers Forum-only or Text-only channels. |
 | Reviewers not auto-added to private threads | Large role or missing `REVIEWER_ROLE_ID` | Verify `REVIEWER_ROLE_ID` in `wrangler.toml`; if role mention doesn't invite, upgrade Worker to explicitly call `PUT /channels/{thread_id}/thread-members/{user_id}`. |
 | Slash commands missing in Discord | Guild command sync or stale client cache | Re-run `scripts/register-commands.js`, inspect HTTP response, and verify `DISCORD_GUILD_ID`. |
+
+## Published challenge catalog
+
+Use the same Discord server ID for `TICKET_GUILD_ID` on the Worker and `DISCORD_GUILD_ID` during command registration. Configure a dedicated random Worker secret named `TICKET_CATALOG_TOKEN`. On the CTF website set `TICKET_CATALOG_SHA256` to the lower-case hexadecimal SHA-256 digest of the exact token bytes. Only the Worker needs the token itself. Redeploy the website after updating its environment. Verify that a request without the token returns HTTP 401, then open the picker in Discord and select a published entry. Preserve the configured channel and role IDs on each deployment.
