@@ -5,6 +5,7 @@ import {
   verifyKey,
 } from 'discord-interactions';
 
+import { publishedChallenges, showPicker } from './catalog.js';
 import { precheckField } from './precheck.js';
 
 const DISCORD_API = 'https://discord.com/api/v10';
@@ -218,20 +219,6 @@ function buildModal(ticketType) {
           components: [
             {
               type: 4,
-              custom_id: 'title_cat',
-              label: 'Existing Challenge Name / ID',
-              style: 1,
-              placeholder: 'e.g. Sample Challenge',
-              required: true,
-              max_length: 80,
-            },
-          ],
-        },
-        {
-          type: 1,
-          components: [
-            {
-              type: 4,
               custom_id: 'change_scope',
               label: 'What is changing? (Flag/Prompt/Files/Hints)',
               style: 1,
@@ -379,7 +366,7 @@ function buildModal(ticketType) {
 // ---------------------------------------------------------------------------
 
 async function handleTicketSubmission(env, interaction) {
-  const modalId = interaction.data.custom_id;
+  const [modalId, challengeId] = interaction.data.custom_id.split(':');
   const fields = getModalFields(interaction);
   const userId = getUserId(interaction);
   const username = getUsername(interaction);
@@ -389,6 +376,11 @@ async function handleTicketSubmission(env, interaction) {
   let thread;
 
   try {
+    if (modalId === 'modal_modify_challenge' && challengeId) {
+      const match = (await publishedChallenges(env)).find(c => c.id === challengeId);
+      if (!match) throw new Error('That challenge is no longer published. Run /ticket to choose another.');
+      fields.title_cat = match.title;
+    }
     if (isChallenge) {
       const prefix = modalId === 'modal_new_challenge' ? '[New]' : '[Edit]';
       const threadName = `${prefix} ${fields.title_cat}`.slice(0, 100);
@@ -412,6 +404,7 @@ async function handleTicketSubmission(env, interaction) {
             ]
           : [
               { name: 'Author', value: `<@${userId}>`, inline: true },
+              ...(challengeId ? [{ name: 'Challenge ID', value: challengeId }] : []),
               { name: 'Change Scope', value: fields.change_scope, inline: true },
               { name: 'Updated Link', value: fields.repo_link },
               { name: 'Reason & Breaking-Change Check', value: fields.reason },
@@ -573,6 +566,27 @@ export default {
           },
         });
       }
+    }
+
+    const opensCatalog = customId === 'ticket_type_select' && interaction.data.values?.[0] === 'modify_challenge';
+    const paging = /^catalog_page:(-?\d+)$/.exec(customId);
+    const selectsChallenge = customId === 'published_challenge';
+    if (opensCatalog || paging || selectsChallenge || customId.startsWith('modal_modify_challenge:')) {
+      if (!env.TICKET_GUILD_ID || interaction.guild_id !== env.TICKET_GUILD_ID) {
+        return jsonResponse({ type: 4, data: { flags: 64, content: 'Open this picker in the configured CTF server.' } });
+      }
+    }
+    if (interaction.type === InteractionType.MESSAGE_COMPONENT && (opensCatalog || paging)) {
+      ctx.waitUntil(showPicker(env, interaction, paging ? Number(paging[1]) : 0));
+      return jsonResponse(paging
+        ? { type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE }
+        : { type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE, data: { flags: 64 } });
+    }
+    if (interaction.type === InteractionType.MESSAGE_COMPONENT && selectsChallenge) {
+      const id = interaction.data.values[0];
+      const modal = buildModal('modify_challenge');
+      modal.custom_id += ':' + id;
+      return jsonResponse({ type: InteractionResponseType.MODAL, data: modal });
     }
 
     // 3. Message Components (Select Menu & Reviewer Buttons)

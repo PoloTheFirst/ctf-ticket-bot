@@ -3,6 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
+TICKET_GUILD_ID = "REPLACE_WITH_SERVER_ID"
 # Paste your Discord Server & Channel IDs below (Right-click -> Copy ID with Developer Mode on)
 CHALLENGE_REVIEW_CHANNEL_ID = "REPLACE_WITH_TEXT_CHANNEL_ID"
 PLATFORM_FORUM_CHANNEL_ID = "REPLACE_WITH_FORUM_CHANNEL_ID"
@@ -15,3 +16,4 @@ PLATFORM_FAQ_URL = "https://your-username.github.io/your-ctf-docs/"
 # - DISCORD_PUBLIC_KEY
 # - DISCORD_APPLICATION_ID
 # - DISCORD_BOT_TOKEN
+# - TICKET_CATALOG_TOKEN (read-only Ehekatl challenge catalog)

@@ -32,12 +32,12 @@ function captureRequests(t) {
   return calls;
 }
 
-async function interact(type, customId, member, fields = {}, config = env) {
+async function interact(type, customId, member, fields = {}, config = env, values = [], guildId = 'test-guild') {
   const background = [];
   const request = signedRequest({
-    type, member, token: 'synthetic-token', channel_id: 'synthetic-thread',
+    type, member, guild_id: guildId, token: 'synthetic-token', channel_id: 'synthetic-thread',
     data: {
-      custom_id: customId,
+      custom_id: customId, values,
       components: Object.entries(fields).map(([id, value]) =>
         ({ components: [{ custom_id: id, value }] })),
     },
@@ -126,4 +126,64 @@ test('platform tickets still go to the forum without challenge checks', async t 
   assert.equal(calls.length, 2);
   assert.equal(calls[0].url, 'https://discord.com/api/v10/channels/forum-channel/threads');
   assert.doesNotMatch(JSON.stringify(calls[0].body), /Pre-check/);
+});
+
+const catalogEnv = { ...env, TICKET_GUILD_ID: 'test-guild', TICKET_CATALOG_TOKEN: 'test-catalog-key' };
+const choices = Array.from({ length: 28 }, (_, i) => ({
+  id: 'id-' + i, title: 'Challenge ' + i, category: 'Misc',
+}));
+
+function mockCatalog(t, entries, status = 200) {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push({ url, options });
+    if (url === 'https://ehekatl-ctf.vercel.app/api/ticket-challenges') {
+      assert.equal(options.headers.Authorization, 'Bearer test-catalog-key');
+      assert.equal(options.body, undefined);
+      return Response.json({ challenges: entries }, { status });
+    }
+    assert.equal(new URL(url).hostname, 'discord.com');
+    return Response.json({ id: 'thread' });
+  });
+  return calls;
+}
+
+test('modify offers a private paged website catalog; selection opens a form tied to the challenge ID', async t => {
+  const calls = mockCatalog(t, choices);
+  const open = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge']);
+  assert.deepEqual(open, { type: 5, data: { flags: 64 } });
+  const first = JSON.parse(calls.at(-1).options.body);
+  assert.equal(first.components[0].components[0].options.length, 25);
+  assert.equal(first.components[1].components[0].disabled, true);
+  assert.deepEqual(await interact(3, 'catalog_page:1', author, {}, catalogEnv), { type: 6 });
+  const last = JSON.parse(calls.at(-1).options.body);
+  assert.equal(last.components[0].components[0].options[2].value, 'id-27');
+  assert.equal(last.components[1].components[1].disabled, true);
+  const modal = await interact(3, 'published_challenge', author, {}, catalogEnv, ['id-27']);
+  assert.equal(modal.data.custom_id, 'modal_modify_challenge:id-27');
+  assert.ok(!JSON.stringify(modal.data.components).includes('title_cat'));
+  await interact(5, modal.data.custom_id, author, { change_scope: 'Hints', reason: 'Fixture', repo_link: sample.repo_link }, catalogEnv);
+  const message = calls.find(c => c.url.endsWith('/channels/thread/messages'));
+  const embed = JSON.parse(message.options.body).embeds[0];
+  assert.equal(embed.title, '[Edit] Challenge 27');
+  assert.ok(embed.fields.some(f => f.name === 'Challenge ID' && f.value === 'id-27'));
+});
+
+test('empty lists and withdrawn challenges do not create tickets', async t => {
+  const calls = mockCatalog(t, []);
+  await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge']);
+  assert.deepEqual(JSON.parse(calls.at(-1).options.body).components, []);
+  t.mock.method(console, 'error', () => {});
+  await interact(5, 'modal_modify_challenge:id-7', author, {}, catalogEnv);
+  assert.match(JSON.parse(calls.at(-1).options.body).content, /no longer published/);
+  assert.ok(!calls.some(c => c.url.endsWith('/threads')));
+});
+
+test('catalog errors are visible and other guilds cannot request the feed', async t => {
+  const calls = mockCatalog(t, [], 503);
+  const denied = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge'], 'other');
+  assert.equal(denied.data.flags, 64);
+  assert.equal(calls.length, 0);
+  await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge']);
+  assert.match(JSON.parse(calls.at(-1).options.body).content, /unavailable/);
 });
