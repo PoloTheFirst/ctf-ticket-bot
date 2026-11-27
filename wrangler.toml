@@ -1,0 +1,17 @@
+name = "ctf-ticket-bot"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Paste your Discord Server & Channel IDs below (Right-click -> Copy ID with Developer Mode on)
+CHALLENGE_REVIEW_CHANNEL_ID = "REPLACE_WITH_TEXT_CHANNEL_ID"
+PLATFORM_FORUM_CHANNEL_ID = "REPLACE_WITH_FORUM_CHANNEL_ID"
+REVIEWER_ROLE_ID = "REPLACE_WITH_REVIEWER_ROLE_ID"
+
+# Optional: URL to your GitHub Pages Platform Feature FAQ
+PLATFORM_FAQ_URL = "https://your-username.github.io/your-ctf-docs/"
+
+# Secrets (DO NOT put secrets here — set them with `npx wrangler secret put <NAME>`):
+# - DISCORD_PUBLIC_KEY
+# - DISCORD_APPLICATION_ID
+# - DISCORD_BOT_TOKEN
