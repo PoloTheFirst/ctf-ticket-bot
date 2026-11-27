@@ -5,7 +5,7 @@ export async function publishedChallenges(env) {
   if (!env.TICKET_CATALOG_TOKEN) throw new Error('Ticket catalog is not configured.');
   const response = await fetch(CATALOG_URL, {
     headers: { Authorization: 'Bearer ' + env.TICKET_CATALOG_TOKEN },
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok) throw new Error('Ticket catalog is unavailable.');

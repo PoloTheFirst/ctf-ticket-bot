@@ -139,6 +139,7 @@ function mockCatalog(t, entries, status = 200) {
     calls.push({ url, options });
     if (url === 'https://ehekatl-ctf.vercel.app/api/ticket-challenges') {
       assert.equal(options.headers.Authorization, 'Bearer test-catalog-key');
+      assert.equal(options.redirect, 'manual');
       assert.equal(options.body, undefined);
       return Response.json({ challenges: entries }, { status });
     }
