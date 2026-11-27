@@ -522,7 +522,7 @@ export default {
       if (interaction.type === InteractionType.MESSAGE_COMPONENT) {
         if (opensNew || action === 'new_retry' || (action === 'new_edit' && draft)) {
           try {
-            return jsonResponse({ type: 9, data: challengeDetailsModal(await websiteCategories(), draft || {}) });
+            return jsonResponse({ type: 9, data: challengeDetailsModal(await websiteCategories(env), draft || {}) });
           } catch {
             if (draft) return privateReply('The website categories are unavailable. Use Edit details again to retry.');
             return jsonResponse({ type: 4, data: { flags: 64, content: 'The website categories are unavailable.',

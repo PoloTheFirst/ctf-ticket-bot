@@ -1,6 +1,6 @@
 {
   "name": "ctf-ticket-bot",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Discord ticket bot for CTF challenge reviews and platform support on Cloudflare Workers.",
   "type": "module",
   "scripts": {

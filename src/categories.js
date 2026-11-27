@@ -1,10 +1,9 @@
 import { WEBSITE_ORIGIN } from './website.js';
 
 // This public list is rendered from the same categories the website offers in Creator studio.
-export async function websiteCategories() {
-  const response = await fetch(WEBSITE_ORIGIN + '/', {
+export async function websiteCategories(env) {
+  const response = await env.CTF_SITE.fetch(WEBSITE_ORIGIN + '/', {
     headers: { Accept: 'text/html' }, redirect: 'manual', signal: AbortSignal.timeout(1700),
-    cf: { cacheEverything: true, cacheTtl: 60 },
   });
   if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) {
     throw new Error('Category page unavailable.');

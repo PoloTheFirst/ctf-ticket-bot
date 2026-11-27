@@ -131,21 +131,23 @@ test('platform tickets still go to the forum without challenge checks', async t 
   assert.doesNotMatch(JSON.stringify(calls[0].body), /Pre-check/);
 });
 
-const catalogEnv = { ...env, TICKET_GUILD_ID: 'test-guild', TICKET_CATALOG_TOKEN: 'test-catalog-key' };
+const catalogEnv = { ...env, CTF_SITE: { fetch: async () => { throw new Error("Unexpected site read"); } }, TICKET_GUILD_ID: 'test-guild', TICKET_CATALOG_TOKEN: 'test-catalog-key' };
 const choices = Array.from({ length: 28 }, (_, i) => ({
   id: 'id-' + i, title: 'Challenge ' + i, category: 'Misc',
 }));
 
 function mockCatalog(t, entries, status = 200) {
   const calls = [];
+  t.mock.method(catalogEnv.CTF_SITE, 'fetch', async (url, options) => {
+    calls.push({ url, options });
+    assert.equal(url, 'https://ehekatl-ctf.polo1st2023.workers.dev/api/ticket-challenges');
+    assert.equal(options.headers.Authorization, 'Bearer test-catalog-key');
+    assert.equal(options.redirect, 'manual');
+    assert.equal(options.body, undefined);
+    return Response.json({ challenges: entries }, { status });
+  });
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     calls.push({ url, options });
-    if (url === 'https://ehekatl-ctf.polo1st2023.workers.dev/api/ticket-challenges') {
-      assert.equal(options.headers.Authorization, 'Bearer test-catalog-key');
-      assert.equal(options.redirect, 'manual');
-      assert.equal(options.body, undefined);
-      return Response.json({ challenges: entries }, { status });
-    }
     assert.equal(new URL(url).hostname, 'discord.com');
     return Response.json({ id: 'thread' });
   });
@@ -292,7 +294,7 @@ test('tag rules match the website and the creator can correct a private draft', 
 
 test('website failure offers a private retry and other guilds never fetch the categories', async t => {
   const calls = [];
-  t.mock.method(globalThis, 'fetch', async (url, options) => {
+  t.mock.method(catalogEnv.CTF_SITE, 'fetch', async (url, options) => {
     calls.push(url);
     assert.equal(url, 'https://ehekatl-ctf.polo1st2023.workers.dev/');
     assert.deepEqual(options.headers, { Accept: 'text/html' });
@@ -322,13 +324,13 @@ test('a final submission needs the creator’s private draft', async t => {
 
 test('website readers reject redirects and restrict the catalog credential to the exact endpoint', async t => {
   const requests = [];
-  t.mock.method(globalThis, 'fetch', async (url, options) => {
+  t.mock.method(catalogEnv.CTF_SITE, 'fetch', async (url, options) => {
     requests.push([url, new Headers(options.headers).get('Authorization')]);
     assert.equal(options.redirect, 'manual');
     assert.equal(options.method ?? 'GET', 'GET');
     return Response.redirect('https://elsewhere.invalid/', 307);
   });
-  await assert.rejects(websiteCategories(), /Category page unavailable/);
+  await assert.rejects(websiteCategories(catalogEnv), /Category page unavailable/);
   await assert.rejects(publishedChallenges(catalogEnv), /Ticket catalog is unavailable/);
   assert.deepEqual(requests, [
     ['https://ehekatl-ctf.polo1st2023.workers.dev/', null],

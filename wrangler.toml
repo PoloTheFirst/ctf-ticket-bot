@@ -2,6 +2,10 @@ name = "ctf-ticket-bot"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
+[[services]]
+binding = "CTF_SITE"
+service = "ehekatl-ctf"
+
 [vars]
 TICKET_GUILD_ID = "REPLACE_WITH_SERVER_ID"
 # Paste your Discord Server & Channel IDs below (Right-click -> Copy ID with Developer Mode on)
