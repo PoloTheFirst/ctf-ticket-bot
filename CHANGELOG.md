@@ -1,20 +1,21 @@
-## v1.1.1 (2026-11-28)
+## v1.1.2 (2026-11-28)
 
-# Restore both Discord challenge pickers
+# Retry temporary website failures in ticket pickers
 
-The ticket Worker can now read the production website from inside Cloudflare.
+The ticket bot acknowledges Discord immediately and retries a temporary website failure once.
 
 ### Added
 
-- The `CTF_SITE` HTTP service binding connects the ticket bot to the `ehekatl-ctf` Worker.
+- A shared, bounded retry for HTTP 502, 503 and 504 on website GET requests through the existing service binding.
 
 ### Changed
 
-- Both website readers use the bound service. The homepage request is anonymous and the catalog request uses the existing dedicated bearer credential with redirects disabled.
+- New-challenge categories load in a private picker before the form opens. Choosing a category opens the form with that choice selected.
+- Persistent failures show a private retry instruction. Modification submissions still revalidate the selected challenge before creating a thread.
 
 ### Fixed
 
-- Opening a new challenge form or requesting the published modification list could previously return an unavailable message even when the website was healthy.
+- A transient website error can now recover without asking the user to restart the interaction.
 
 ### Removed
 
@@ -22,14 +23,14 @@ The ticket Worker can now read the production website from inside Cloudflare.
 
 ### Tests
 
-- All 25 local tests passed, including a fixture for the bound service, redirect rejection, catalog pagination and stale selections. The Wrangler dry run included the website service binding.
+- All 28 local tests passed. Discord fixtures covered recovery after a 503, persistent 503, no retry on 401, redirect rejection, withdrawal before submission and exactly one ticket after a successful revalidation retry. The Wrangler dry run passed.
 
 ### Verified
 
-- Production Worker `6e018dd3-e875-4486-a6df-00f9ff58bbd0` served both dropdowns in Discord. The new form showed all seven website categories. All 18 title and category pairs in the modification menu matched the authenticated published catalog in order.
+- Production Worker `acb10ca6-9e3c-412e-a367-20e780c8ebf1` served all seven categories and opened a preselected form. All 18 modification options matched the authorized production catalog in order. An anonymous catalog request returned HTTP 401.
 
 ### Known limitations
 
-- The verification stopped at the dropdowns. The production public support forum remains unconfigured.
+- Production verification stopped before ticket submission. Outage and delivery cases were exercised with local fixtures.
 
-**Git tag / package version: v1.1.1 / 1.1.1.**
+**Git tag / package version: v1.1.2 / 1.1.2.**

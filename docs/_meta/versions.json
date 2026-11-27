@@ -1,6 +1,11 @@
 {
-  "current": "v1.1.1",
+  "current": "v1.1.2",
   "versions": [
+    {
+      "tag": "v1.1.2",
+      "packageVersion": "1.1.2",
+      "report": "docs/history/v1.1.2/release/reports/2026-11-28__v1.1.2__release__website-retry__report__r01.md"
+    },
     {
       "tag": "v1.1.1",
       "packageVersion": "1.1.1",
