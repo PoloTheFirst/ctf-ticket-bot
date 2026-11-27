@@ -180,7 +180,8 @@ test('empty lists and withdrawn challenges do not create tickets', async t => {
   await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge']);
   assert.deepEqual(JSON.parse(calls.at(-1).options.body).components, []);
   t.mock.method(console, 'error', () => {});
-  await interact(5, 'modal_modify_challenge:id-7', author, {}, catalogEnv);
+  const selected = await interact(3, 'published_challenge', author, {}, catalogEnv, ['id-7']);
+  await interact(5, selected.data.custom_id, author, {}, catalogEnv);
   assert.match(JSON.parse(calls.at(-1).options.body).content, /no longer published/);
   assert.ok(!calls.some(c => c.url.endsWith('/threads')));
 });
@@ -292,10 +293,11 @@ test('tag rules match the website and the creator can correct a private draft', 
   assert.deepEqual(calls, []);
 });
 
-test('website failure offers a private retry and other guilds never fetch the categories', async t => {
-  const calls = [];
+test('category outage defers privately, retries once, and offers Retry', async t => {
+  const calls = captureRequests(t);
+  let reads = 0;
   t.mock.method(catalogEnv.CTF_SITE, 'fetch', async (url, options) => {
-    calls.push(url);
+    reads++;
     assert.equal(url, 'https://ehekatl-ctf.polo1st2023.workers.dev/');
     assert.deepEqual(options.headers, { Accept: 'text/html' });
     assert.equal(options.body, undefined);
@@ -303,13 +305,81 @@ test('website failure offers a private retry and other guilds never fetch the ca
   });
   const denied = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['new_challenge'], 'other');
   assert.equal(denied.data.flags, 64);
-  assert.deepEqual(calls, []);
-  const failed = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['new_challenge']);
-  assert.match(failed.data.content, /unavailable/);
-  const retry = failed.data.components[0].components[0];
+  assert.equal(reads, 0);
+  const ack = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['new_challenge']);
+  assert.deepEqual(ack, { type: 5, data: { flags: 64 } });
+  assert.equal(reads, 2);
+  const failed = calls.at(-1).body;
+  assert.match(failed.content, /unavailable.*Retry/);
+  const retry = failed.components[0].components[0];
   assert.equal(retry.label, 'Retry');
   assert.equal((await interact(3, retry.custom_id, author, {}, catalogEnv)).data.flags, 64);
-  assert.equal(calls.length, 2);
+  assert.equal(reads, 4);
+  assert.ok(calls.every(call => call.method === 'PATCH'));
+});
+
+test('category picker recovers from a 503 and opens a preselected modal without another read', async t => {
+  const calls = captureRequests(t);
+  let reads = 0;
+  t.mock.method(catalogEnv.CTF_SITE, 'fetch', async () => ++reads === 1
+    ? new Response(null, { status: 503 })
+    : new Response('<ul><li>Misc</li></ul>', { headers: { 'Content-Type': 'text/html' } }));
+  class FixtureHTMLRewriter {
+    on(selector, handler) {
+      assert.equal(selector, '.journal-body ul.inventory > li');
+      this.handler = handler;
+      return this;
+    }
+    transform(response) {
+      let end;
+      this.handler.element({ onEndTag: callback => { end = callback; } });
+      this.handler.text({ text: 'Misc' });
+      end();
+      return response;
+    }
+  }
+  globalThis.HTMLRewriter = FixtureHTMLRewriter;
+  t.after(() => { delete globalThis.HTMLRewriter; });
+  const ack = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['new_challenge']);
+  assert.equal(ack.type, 5);
+  const picker = { flags: 64, ...calls.at(-1).body };
+  const menu = picker.components[0].components[0];
+  const modal = await interact(3, menu.custom_id, author, {}, catalogEnv, ['Misc'], 'test-guild', picker);
+  assert.equal(modal.type, 9);
+  assert.equal(modal.data.components[1].component.options[0].default, true);
+  assert.equal(reads, 2);
+  assert.equal(calls.length, 1);
+});
+
+test('catalog retry during submission produces exactly one Discord ticket', async t => {
+  const calls = captureRequests(t);
+  let reads = 0;
+  t.mock.method(catalogEnv.CTF_SITE, 'fetch', async () => ++reads === 1
+    ? new Response(null, { status: 503 })
+    : Response.json({ challenges: choices }));
+  await interact(5, 'modal_modify_challenge:id-7', author,
+    { change_scope: 'Hints', reason: 'Synthetic', repo_link: sample.repo_link }, catalogEnv);
+  assert.equal(reads, 2);
+  assert.equal(calls.filter(call => call.url.endsWith('/threads')).length, 1);
+  assert.equal(calls.filter(call => call.url.endsWith('/messages')).length, 1);
+});
+
+test('unauthorized catalog is not retried and a persistent outage creates no ticket', async t => {
+  const calls = captureRequests(t);
+  const reads = [];
+  let status = 401;
+  t.mock.method(catalogEnv.CTF_SITE, 'fetch', async () => {
+    reads.push(status);
+    return new Response(null, { status });
+  });
+  await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge']);
+  assert.deepEqual(reads, [401]);
+  assert.match(calls.at(-1).body.content, /unavailable.*try again/);
+  status = 503;
+  await interact(5, 'modal_modify_challenge:id-7', author, {}, catalogEnv);
+  assert.deepEqual(reads, [401, 503, 503]);
+  assert.match(calls.at(-1).body.content, /unavailable.*try again/);
+  assert.ok(calls.every(call => call.method === 'PATCH'));
 });
 
 test('a final submission needs the creator’s private draft', async t => {

@@ -1,15 +1,13 @@
-import { WEBSITE_ORIGIN } from './website.js';
+import { updateInteractionReply } from './discord.js';
+import { websiteGet } from './website.js';
 
-const CATALOG_URL = WEBSITE_ORIGIN + '/api/ticket-challenges';
 const PAGE_SIZE = 25;
 
 export async function publishedChallenges(env) {
   if (!env.TICKET_CATALOG_TOKEN) throw new Error('Ticket catalog is not configured.');
-  const response = await env.CTF_SITE.fetch(CATALOG_URL, {
-    headers: { Authorization: 'Bearer ' + env.TICKET_CATALOG_TOKEN },
-    redirect: 'manual',
-    signal: AbortSignal.timeout(8000),
-  });
+  const response = await websiteGet(env.CTF_SITE, '/api/ticket-challenges', {
+    Authorization: 'Bearer ' + env.TICKET_CATALOG_TOKEN,
+  }, 8000);
   if (!response.ok) throw new Error('Ticket catalog is unavailable.');
   return (await response.json()).challenges;
 }
@@ -41,9 +39,5 @@ export async function showPicker(env, interaction, page) {
   } catch {
     message = { content: 'The challenge list is unavailable. Run /ticket to try again.', components: [] };
   }
-  const url = `https://discord.com/api/v10/webhooks/${env.DISCORD_APPLICATION_ID}/${interaction.token}/messages/@original`;
-  const response = await fetch(url, {
-    method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message),
-  });
-  if (!response.ok) throw new Error('Discord could not display the challenge list (' + response.status + ').');
+  await updateInteractionReply(env, interaction, message);
 }

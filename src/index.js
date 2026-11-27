@@ -6,11 +6,11 @@ import {
 } from 'discord-interactions';
 
 import { publishedChallenges, showPicker } from './catalog.js';
-import { websiteCategories } from './categories.js';
+import { DISCORD_API, updateInteractionReply } from './discord.js';
+import { showCategoryPicker } from './category-picker.js';
 import { challengeDetailsId, challengeDetailsModal, draftMessage, newChallengeId, previousChallengeId, readDraft, submissionModal } from './new-challenge.js';
 import { precheckField } from './precheck.js';
 
-const DISCORD_API = 'https://discord.com/api/v10';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -305,7 +305,16 @@ async function handleTicketSubmission(env, interaction, draft = null) {
 
   try {
     if (modalId === 'modal_modify_challenge' && challengeId) {
-      const match = (await publishedChallenges(env)).find(c => c.id === challengeId);
+      let challenges;
+      try {
+        challenges = await publishedChallenges(env);
+      } catch {
+        await updateInteractionReply(env, interaction, {
+          content: 'The challenge list is unavailable. Run /ticket to try again.',
+        });
+        return;
+      }
+      const match = challenges.find(c => c.id === challengeId);
       if (!match) throw new Error('That challenge is no longer published. Run /ticket to choose another.');
       fields.title_cat = match.title;
     }
@@ -513,7 +522,7 @@ export default {
     const userId = getUserId(interaction);
     const [action, owner] = customId.split(':');
     const opensNew = customId === 'ticket_type_select' && interaction.data.values?.[0] === 'new_challenge';
-    if (opensNew || [challengeDetailsId, newChallengeId, 'new_edit', 'new_retry', 'new_continue'].includes(action)) {
+    if (opensNew || [challengeDetailsId, newChallengeId, 'new_edit', 'new_retry', 'new_category', 'new_continue'].includes(action)) {
       const privateReply = content => jsonResponse({ type: 4, data: { flags: 64, content } });
       if (!env.TICKET_GUILD_ID || interaction.guild_id !== env.TICKET_GUILD_ID || !userId || (owner && owner !== userId)) {
         return privateReply('Open your own ticket in the configured CTF server.');
@@ -521,12 +530,18 @@ export default {
       const draft = readDraft(interaction.message, userId);
       if (interaction.type === InteractionType.MESSAGE_COMPONENT) {
         if (opensNew || action === 'new_retry' || (action === 'new_edit' && draft)) {
-          try {
-            return jsonResponse({ type: 9, data: challengeDetailsModal(await websiteCategories(env), draft || {}) });
-          } catch {
-            if (draft) return privateReply('The website categories are unavailable. Use Edit details again to retry.');
-            return jsonResponse({ type: 4, data: { flags: 64, content: 'The website categories are unavailable.',
-              components: [{ type: 1, components: [{ type: 2, style: 1, label: 'Retry', custom_id: 'new_retry:' + userId }] }] } });
+          ctx.waitUntil(showCategoryPicker(env, interaction, userId, draft));
+          return jsonResponse(draft
+            ? { type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE }
+            : { type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE, data: { flags: 64 } });
+        }
+        if (action === 'new_category') {
+          const menu = interaction.message?.components?.flatMap(row => row.components)
+            .find(component => component.custom_id === customId);
+          const categories = menu?.options?.map(option => option.value);
+          const category = interaction.data.values?.[0];
+          if (categories?.includes(category)) {
+            return jsonResponse({ type: 9, data: challengeDetailsModal(categories, { ...draft, category }) });
           }
         }
         if (action === 'new_continue' && draft) return jsonResponse({ type: 9, data: submissionModal(userId) });
