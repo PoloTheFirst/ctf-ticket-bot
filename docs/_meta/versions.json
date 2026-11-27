@@ -1,6 +1,11 @@
 {
-  "current": "v1.0.0",
+  "current": "v1.0.1",
   "versions": [
+    {
+      "tag": "v1.0.1",
+      "packageVersion": "1.0.1",
+      "report": "docs/history/v1.0.1/release/reports/2026-11-28__v1.0.1__release__new-challenge-form__report__r01.md"
+    },
     {
       "tag": "v1.0.0",
       "packageVersion": "1.0.0",

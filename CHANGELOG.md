@@ -1,39 +1,38 @@
-## v1.0.0 (2026-11-28)
+## v1.0.1 (2026-11-28)
 
-# Private challenge tickets with published challenge selection
+# Difficulty and hint choices for new challenge tickets
 
-Discord members can submit challenges, choose an existing published challenge for modification and receive a pre-check in their private review thread.
+Creators can file a new challenge without sharing an attachment folder or disclosing its flag format.
 
 ### Added
 
-- Guild commands for individual tickets and a shared launcher panel.
-- A private published-challenge dropdown with previous and next pages. The chosen ID stays attached to the modification request.
-- Role-gated review controls and platform support tickets for a configured forum.
+- Difficulty dropdown with 1 star / 50 pts, 2 stars / 100 pts, 3 stars / 200 pts, 4 stars / 300 pts and 5 stars / 500 pts.
+- Hints dropdown with Guided Hints and Independent Hints.
 
 ### Changed
 
-- Modification tickets use website challenge IDs and recheck eligibility before creating the private thread.
+- Renamed the attachment field to **Attachment Folder Link (Google Drive)** and made it optional.
+- Renamed the flag field to **Flag Format**. It shows the sample `Format: ehekatl{}`, accepts other prefixes and advises creators to enter `N/A` to withhold the format.
+- The private ticket summary and Worker pre-check reflect the selected difficulty, attachment, flag format and hint mode.
 
 ### Fixed
 
-- The catalog request uses the redirect handling supported by Cloudflare Workers. A live test caught a runtime error that prevented the dropdown from loading.
-- The Worker restricts review actions and feedback submission to members with the configured role.
+- A blank attachment and an explicitly withheld flag format now pass the new-challenge pre-check.
 
 ### Removed
 
-- The original GitHub Actions pre-check and its ticket payload. The Worker checks submissions locally.
+- Free-text difficulty, hint text and decoy/spoiler notes from the new-challenge form.
 
 ### Tests
 
-- All 14 local interaction tests passed. They cover catalog pagination, empty and failed results, stale selection, server restriction, reviewer authorization and private pre-checks.
+- All 21 local interaction tests passed, including every difficulty, both hint modes, custom flag formats and invalid inputs. The Worker dry-run build passed.
 
 ### Verified
 
-- Cloudflare Worker `5e37190a-d6fc-4344-8e19-98091b656286` displayed all 18 titles and categories returned by the production catalog in the same order in Discord. Selecting a challenge opened the modification form. The form was closed without filing a ticket.
-- On the preceding deployed Worker, a synthetic submission created a private Discord thread with all four checks. The same account received a private denial without the reviewer role and successfully claimed the ticket after a temporary assignment. The temporary role was removed.
+- Production Worker `b27b2e0e-810f-42ba-a1ee-4ae5e8633b7e` displayed all seven choices across the two dropdowns. A live synthetic submission with 4 stars / 300 pts, Guided Hints, no attachment and `N/A` opened a private Discord thread and passed all four checks.
 
 ### Known limitations
 
-- The production installation has no platform forum configured. Public support tickets require an operator to configure that channel.
+- Public platform support tickets require a configured forum. The production server has no platform support forum configured.
 
-**Git tag / package version: v1.0.0 / 1.0.0.**
+**Git tag / package version: v1.0.1 / 1.0.1.**
