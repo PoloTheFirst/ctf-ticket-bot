@@ -1,38 +1,38 @@
-## v1.0.1 (2026-11-28)
+## v1.0.2 (2026-11-28)
 
-# Difficulty and hint choices for new challenge tickets
+# Website categories and optional tags for new challenges
 
-Creators can file a new challenge without sharing an attachment folder or disclosing its flag format.
+Enter a challenge title, choose a website category and optionally add custom tags when opening a new review ticket.
 
 ### Added
 
-- Difficulty dropdown with 1 star / 50 pts, 2 stars / 100 pts, 3 stars / 200 pts, 4 stars / 300 pts and 5 stars / 500 pts.
-- Hints dropdown with Guided Hints and Independent Hints.
+- A Category dropdown populated from the public Ehekatl CTF Player journal, including categories with no published challenges.
+- An optional Custom Tags textbox. Separate tags with commas. Repeated tags and the selected category are removed. The website allows four custom tags, or five for Misc, with up to 40 characters each.
 
 ### Changed
 
-- Renamed the attachment field to **Attachment Folder Link (Google Drive)** and made it optional.
-- Renamed the flag field to **Flag Format**. It shows the sample `Format: ehekatl{}`, accepts other prefixes and advises creators to enter `N/A` to withhold the format.
-- The private ticket summary and Worker pre-check reflect the selected difficulty, attachment, flag format and hint mode.
+- Challenge Title has its own textbox. The private review thread uses the title as its name and displays the category and custom tags in its summary.
+- The form uses two pages. Creators can edit the private draft before entering their attachment link and flag format.
 
 ### Fixed
 
-- A blank attachment and an explicitly withheld flag format now pass the new-challenge pre-check.
+- None.
 
 ### Removed
 
-- Free-text difficulty, hint text and decoy/spoiler notes from the new-challenge form.
+- The combined Challenge Title & Category field from new submissions.
 
 ### Tests
 
-- All 21 local interaction tests passed, including every difficulty, both hint modes, custom flag formats and invalid inputs. The Worker dry-run build passed.
+- All 24 local tests passed. A local Workers runtime verified category extraction and rejection of unusable lists. The Wrangler dry-run build passed.
 
 ### Verified
 
-- Production Worker `b27b2e0e-810f-42ba-a1ee-4ae5e8633b7e` displayed all seven choices across the two dropdowns. A live synthetic submission with 4 stars / 300 pts, Guided Hints, no attachment and `N/A` opened a private Discord thread and passed all four checks.
+- Worker `7cbac628-d515-41ef-9221-713a453e896e` displayed all seven website categories in order. A synthetic Discord draft accepted blank tags and an edit with comma-separated tags. The final private ticket displayed the selected category and deduplicated tags, and all four pre-checks passed.
 
 ### Known limitations
 
-- Public platform support tickets require a configured forum. The production server has no platform support forum configured.
+- The category picker needs the public homepage’s category inventory and supports up to 25 categories. A private retry is available if the list cannot be loaded.
+- The production public support forum remains unconfigured.
 
-**Git tag / package version: v1.0.1 / 1.0.1.**
+**Git tag / package version: v1.0.2 / 1.0.2.**
