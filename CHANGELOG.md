@@ -16,6 +16,7 @@ Discord members can submit challenges, choose an existing published challenge fo
 
 ### Fixed
 
+- The catalog request uses the redirect handling supported by Cloudflare Workers. A live test caught a runtime error that prevented the dropdown from loading.
 - The Worker restricts review actions and feedback submission to members with the configured role.
 
 ### Removed
@@ -28,10 +29,11 @@ Discord members can submit challenges, choose an existing published challenge fo
 
 ### Verified
 
+- Cloudflare Worker `5e37190a-d6fc-4344-8e19-98091b656286` displayed all 18 titles and categories returned by the production catalog in the same order in Discord. Selecting a challenge opened the modification form. The form was closed without filing a ticket.
 - On the preceding deployed Worker, a synthetic submission created a private Discord thread with all four checks. The same account received a private denial without the reviewer role and successfully claimed the ticket after a temporary assignment. The temporary role was removed.
 
 ### Known limitations
 
-- Production verification of the published-challenge picker is pending. Public support tickets require a configured forum channel.
+- The production installation has no platform forum configured. Public support tickets require an operator to configure that channel.
 
 **Git tag / package version: v1.0.0 / 1.0.0.**
