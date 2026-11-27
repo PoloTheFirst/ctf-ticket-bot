@@ -1,36 +1,35 @@
-## v1.1.2 (2026-11-28)
+## v1.1.3 (2026-11-28)
 
-# Retry temporary website failures in ticket pickers
+# Preserve the selected category in challenge tickets
 
-The ticket bot acknowledges Discord immediately and retries a temporary website failure once.
+The category picked in Discord is carried through to the private draft and review thread.
 
 ### Added
 
-- A shared, bounded retry for HTTP 502, 503 and 504 on website GET requests through the existing service binding.
+- A regression check covers selecting Misc after Crypto and submitting without a category input.
 
 ### Changed
 
-- New-challenge categories load in a private picker before the form opens. Choosing a category opens the form with that choice selected.
-- Persistent failures show a private retry instruction. Modification submissions still revalidate the selected challenge before creating a thread.
+- The form displays the category chosen in the private picker. Use the picker to change categories.
 
 ### Fixed
 
-- A transient website error can now recover without asking the user to restart the interaction.
+- The first option in the modal could replace the category selected in the picker. The Worker now binds the form to the picker selection when the form opens.
 
 ### Removed
 
-- None.
+- The duplicate category dropdown inside the new-challenge form.
 
 ### Tests
 
-- All 28 local tests passed. Discord fixtures covered recovery after a 503, persistent 503, no retry on 401, redirect rejection, withdrawal before submission and exactly one ticket after a successful revalidation retry. The Wrangler dry run passed.
+- All 29 local tests passed, including the picker-to-draft regression and compatibility for an older form already open during deployment. The Wrangler dry run passed.
 
 ### Verified
 
-- Production Worker `acb10ca6-9e3c-412e-a367-20e780c8ebf1` served all seven categories and opened a preselected form. All 18 modification options matched the authorized production catalog in order. An anonymous catalog request returned HTTP 401.
+- On Worker `d8bd3e66-4e80-40c9-b63b-af31d1e7c97c`, picking Misc once saved Misc on the first draft and in exactly one private thread. All four pre-checks passed. The reviewer action closed and locked the synthetic thread.
 
 ### Known limitations
 
-- Production verification stopped before ticket submission. Outage and delivery cases were exercised with local fixtures.
+- The production public support forum remains unconfigured.
 
-**Git tag / package version: v1.1.2 / 1.1.2.**
+**Git tag / package version: v1.1.3 / 1.1.3.**
