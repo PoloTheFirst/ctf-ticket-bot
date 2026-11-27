@@ -6,6 +6,7 @@ import {
 } from 'discord-interactions';
 
 import { publishedChallenges, showPicker } from './catalog.js';
+import { newChallengeId, newChallengeModal } from './new-challenge.js';
 import { precheckField } from './precheck.js';
 
 const DISCORD_API = 'https://discord.com/api/v10';
@@ -41,8 +42,8 @@ async function discordApi(env, path, method = 'GET', body = undefined) {
 function getModalFields(interaction) {
   const fields = {};
   for (const row of interaction.data.components || []) {
-    for (const comp of row.components || []) {
-      fields[comp.custom_id] = (comp.value || '').trim();
+    for (const comp of row.component ? [row.component] : row.components || []) {
+      fields[comp.custom_id] = (comp.values?.[0] ?? comp.value ?? '').trim();
     }
   }
   return fields;
@@ -128,87 +129,12 @@ function buildReviewerButtons(authorId, isChallenge) {
 }
 
 // ---------------------------------------------------------------------------
-// Modals (Max 5 Action Rows per Discord API limit)
+// Modals (Up to five top-level components)
 // ---------------------------------------------------------------------------
 
 function buildModal(ticketType) {
   const modals = {
-    new_challenge: {
-      custom_id: 'modal_new_challenge',
-      title: 'Submit New CTF Challenge',
-      components: [
-        {
-          type: 1,
-          components: [
-            {
-              type: 4,
-              custom_id: 'title_cat',
-              label: 'Challenge Title & Category',
-              style: 1,
-              placeholder: 'e.g. Sample Challenge — OSINT',
-              required: true,
-              max_length: 80,
-            },
-          ],
-        },
-        {
-          type: 1,
-          components: [
-            {
-              type: 4,
-              custom_id: 'difficulty',
-              label: 'Difficulty (1–5 stars) & Points',
-              style: 1,
-              placeholder: 'e.g. 3 stars / 200 pts (dynamic min 50)',
-              required: true,
-              max_length: 60,
-            },
-          ],
-        },
-        {
-          type: 1,
-          components: [
-            {
-              type: 4,
-              custom_id: 'repo_link',
-              label: 'Repo / Branch / PR or Archive Link',
-              style: 1,
-              placeholder: 'https://example.org/submission.tar.gz',
-              required: true,
-              max_length: 250,
-            },
-          ],
-        },
-        {
-          type: 1,
-          components: [
-            {
-              type: 4,
-              custom_id: 'flag_notes',
-              label: 'Flag Format & Decoy/Spoiler Notes',
-              style: 2,
-              placeholder: 'Format: ehekatl{...} | Mention any decoys or solve notes',
-              required: true,
-              max_length: 600,
-            },
-          ],
-        },
-        {
-          type: 1,
-          components: [
-            {
-              type: 4,
-              custom_id: 'hints',
-              label: 'Hints (up to 3, 20% deduction each)',
-              style: 2,
-              placeholder: '1. ...\n2. ...\n3. ... (optional)',
-              required: false,
-              max_length: 600,
-            },
-          ],
-        },
-      ],
-    },
+    new_challenge: newChallengeModal,
 
     modify_challenge: {
       custom_id: 'modal_modify_challenge',
@@ -372,7 +298,8 @@ async function handleTicketSubmission(env, interaction) {
   const username = getUsername(interaction);
   const reviewerPing = env.REVIEWER_ROLE_ID ? `<@&${env.REVIEWER_ROLE_ID}>` : '';
 
-  const isChallenge = modalId === 'modal_new_challenge' || modalId === 'modal_modify_challenge';
+  const isNew = modalId === newChallengeId || modalId === 'modal_new_challenge';
+  const isChallenge = isNew || modalId === 'modal_modify_challenge';
   let thread;
 
   try {
@@ -382,7 +309,7 @@ async function handleTicketSubmission(env, interaction) {
       fields.title_cat = match.title;
     }
     if (isChallenge) {
-      const prefix = modalId === 'modal_new_challenge' ? '[New]' : '[Edit]';
+      const prefix = isNew ? '[New]' : '[Edit]';
       const threadName = `${prefix} ${fields.title_cat}`.slice(0, 100);
 
       // 1. Create a Private Thread (type 12) in #challenge-review to prevent flag spoilers
@@ -393,22 +320,31 @@ async function handleTicketSubmission(env, interaction) {
         invitable: false,
       });
 
-      const embedFields =
-        modalId === 'modal_new_challenge'
-          ? [
-              { name: 'Author', value: `<@${userId}>`, inline: true },
-              { name: 'Difficulty / Points', value: fields.difficulty, inline: true },
-              { name: 'Repo / Archive Link', value: fields.repo_link },
-              { name: 'Flag Format & Decoy Notes', value: fields.flag_notes },
-              { name: 'Hints', value: fields.hints || 'None provided' },
-            ]
-          : [
-              { name: 'Author', value: `<@${userId}>`, inline: true },
-              ...(challengeId ? [{ name: 'Challenge ID', value: challengeId }] : []),
-              { name: 'Change Scope', value: fields.change_scope, inline: true },
-              { name: 'Updated Link', value: fields.repo_link },
-              { name: 'Reason & Breaking-Change Check', value: fields.reason },
-            ];
+      const embedFields = [{ name: 'Author', value: `<@${userId}>`, inline: true }];
+      if (isNew) {
+        embedFields.push({ name: 'Difficulty / Points', value: fields.difficulty, inline: true });
+        if (modalId === newChallengeId) {
+          embedFields.push(
+            { name: 'Attachment Folder Link (Google Drive)', value: fields.attachment_folder || 'Not provided' },
+            { name: 'Flag Format', value: fields.flag_format },
+            { name: 'Hints', value: fields.hint_mode },
+          );
+        } else {
+          // A creator can submit the previous modal if it was open during deployment.
+          embedFields.push(
+            { name: 'Repo / Archive Link', value: fields.repo_link },
+            { name: 'Flag Format & Decoy Notes', value: fields.flag_notes },
+            { name: 'Hints', value: fields.hints || 'None provided' },
+          );
+        }
+      } else {
+        if (challengeId) embedFields.push({ name: 'Challenge ID', value: challengeId });
+        embedFields.push(
+          { name: 'Change Scope', value: fields.change_scope, inline: true },
+          { name: 'Updated Link', value: fields.repo_link },
+          { name: 'Reason & Breaking-Change Check', value: fields.reason },
+        );
+      }
 
       // 2. Post summary + Reviewer Action Bar; mentioning author & reviewer role invites them automatically
       await discordApi(env, `/channels/${thread.id}/messages`, 'POST', {
@@ -416,7 +352,7 @@ async function handleTicketSubmission(env, interaction) {
         embeds: [
           {
             title: threadName,
-            color: modalId === 'modal_new_challenge' ? 0x2563eb : 0x0d9488,
+            color: isNew ? 0x2563eb : 0x0d9488,
             fields: [...embedFields, precheckField(modalId, fields)],
             footer: { text: `Status: Needs Review • Submitted by ${username}` },
             timestamp: new Date().toISOString(),

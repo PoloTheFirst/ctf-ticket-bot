@@ -4,7 +4,9 @@ A Discord bot running on Cloudflare Workers. Use `/ticket` to open a form, or ha
 
 Choose **Modify Existing Challenge** to see a private dropdown populated from the Ehekatl CTF website. It lists currently published entries by title and category, 25 per page. The Worker rechecks the selected challenge when the form is submitted.
 
-New and edited challenges open in private Discord threads. The Worker checks the submitted link locally and adds a checklist to the ticket summary. New challenges also receive points, flag-format, and hint-count checks. A missing flag-format note is advisory. Reviewers make the approval decision. Questions and bug reports open in the configured public forum.
+Choose **New CTF Challenge** to select a difficulty (1–5 stars for 50, 100, 200, 300 or 500 points) and either Guided Hints or Independent Hints. You can leave the Google Drive attachment folder blank. For Flag Format, enter a pattern such as `ehekatl{}` or enter `N/A` to withhold it. Other prefixes are accepted.
+
+New and edited challenges open in private Discord threads. The Worker adds the pre-check to the ticket summary and checks any supplied link as text. Reviewers make the approval decision. Questions and bug reports open in the configured public forum.
 
 Claim, Request Changes, Approve, and Close & Archive require the role identified by `REVIEWER_ROLE_ID`. The Worker checks membership again when a reviewer submits feedback.
 

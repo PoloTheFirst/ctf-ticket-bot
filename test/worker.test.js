@@ -38,7 +38,7 @@ async function interact(type, customId, member, fields = {}, config = env, value
     type, member, guild_id: guildId, token: 'synthetic-token', channel_id: 'synthetic-thread',
     data: {
       custom_id: customId, values,
-      components: Object.entries(fields).map(([id, value]) =>
+      components: Array.isArray(fields) ? fields : Object.entries(fields).map(([id, value]) =>
         ({ components: [{ custom_id: id, value }] })),
     },
   });
@@ -187,4 +187,68 @@ test('catalog errors are visible and other guilds cannot request the feed', asyn
   assert.equal(calls.length, 0);
   await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge']);
   assert.match(JSON.parse(calls.at(-1).options.body).content, /unavailable/);
+});
+
+const difficulties = ['1 star / 50 pts', '2 stars / 100 pts', '3 stars / 200 pts', '4 stars / 300 pts', '5 stars / 500 pts'];
+const hintModes = ['Guided Hints', 'Independent Hints'];
+
+test('new challenge opens with two single-choice menus, an optional attachment and the flag sample', async () => {
+  const response = await interact(3, 'ticket_type_select', author, {}, env, ['new_challenge']);
+  assert.equal(response.type, 9);
+  const rows = response.data.components;
+  assert.deepEqual(rows.map(row => row.type), [18, 18, 18, 18, 18]);
+  assert.deepEqual(rows.map(row => row.label), [
+    'Challenge Title & Category', 'Difficulty', 'Attachment Folder Link (Google Drive)', 'Flag Format', 'Hints',
+  ]);
+  for (const [row, choices] of [[rows[1], difficulties], [rows[4], hintModes]]) {
+    const select = row.component;
+    assert.equal(select.type, 3);
+    assert.equal(select.required, true);
+    assert.equal(select.min_values, 1);
+    assert.equal(select.max_values, 1);
+    assert.deepEqual(select.options, choices.map(choice => ({ label: choice, value: choice })));
+  }
+  assert.equal(rows[2].component.required, false);
+  assert.equal(rows[3].component.placeholder, 'Format: ehekatl{}');
+  assert.match(rows[3].description, /N\/A/);
+});
+
+for (const [index, format] of ['N/A', 'ehekatl{}', 'Other{sample}', 'Format: ehekatl{}', 'ALT{Mixed-case 1}'].entries()) {
+  test('new challenge accepts ' + difficulties[index] + ' and posts its form values privately', async t => {
+    const calls = captureRequests(t);
+    const { data: form } = await interact(3, 'ticket_type_select', author, {}, env, ['new_challenge']);
+    const entry = {
+      title_cat: 'Synthetic test', difficulty: difficulties[index], flag_format: format,
+      attachment_folder: index % 2 ? 'https://drive.google.com/drive/folders/synthetic' : '',
+      hint_mode: hintModes[index % 2],
+    };
+    const rows = form.components.map(({ component: { type, custom_id } }) => ({
+      type: 18, component: { type, custom_id, ...(type === 3 ? { values: [entry[custom_id]] } : { value: entry[custom_id] }) },
+    }));
+    const ack = await interact(5, form.custom_id, author, rows);
+    assert.deepEqual(ack, { type: 5, data: { flags: 64 } });
+    assert.equal(calls[0].body.type, 12);
+    assert.deepEqual(calls.map(call => new URL(call.url).hostname), ['discord.com', 'discord.com', 'discord.com']);
+    const embed = calls[1].body.embeds[0];
+    assert.equal(embed.title, '[New] Synthetic test');
+    const summary = Object.fromEntries(embed.fields.map(({ name, value }) => [name, value]));
+    assert.equal(summary['Difficulty / Points'], difficulties[index]);
+    assert.equal(summary['Attachment Folder Link (Google Drive)'], entry.attachment_folder || 'Not provided');
+    assert.equal(summary['Flag Format'], format);
+    assert.equal(summary.Hints, entry.hint_mode);
+    assert.equal(summary['Pre-check passed'].split('\n').length, 4);
+    assert.match(summary['Pre-check passed'], format === 'N/A' ? /withhold/ : /Flag format recognized/);
+  });
+}
+
+test('new challenge flags invalid score pair, attachment, flag shape and hint mode in the private checklist', async t => {
+  const calls = captureRequests(t);
+  const { data: form } = await interact(3, 'ticket_type_select', author, {}, env, ['new_challenge']);
+  await interact(5, form.custom_id, author, {
+    title_cat: 'Synthetic test', difficulty: '1 star / 500 pts', attachment_folder: 'file:///example',
+    flag_format: 'missing-braces', hint_mode: 'Some text',
+  });
+  const result = calls[1].body.embeds[0].fields.at(-1);
+  assert.equal(result.name, 'Pre-check needs attention');
+  assert.equal(result.value.match(/❌/g).length, 4);
 });
