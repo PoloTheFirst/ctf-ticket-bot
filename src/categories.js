@@ -1,6 +1,8 @@
+import { WEBSITE_ORIGIN } from './website.js';
+
 // This public list is rendered from the same categories the website offers in Creator studio.
 export async function websiteCategories() {
-  const response = await fetch('https://ehekatl-ctf.vercel.app/', {
+  const response = await fetch(WEBSITE_ORIGIN + '/', {
     headers: { Accept: 'text/html' }, redirect: 'manual', signal: AbortSignal.timeout(1700),
     cf: { cacheEverything: true, cacheTtl: 60 },
   });

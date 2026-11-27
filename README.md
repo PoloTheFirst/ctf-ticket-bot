@@ -21,6 +21,8 @@ Install Node.js 22 or later, then run `npm ci` and `npm test`. The tests use sig
 3. Copy `.dev.vars.example` to `.dev.vars` and fill in the Discord values. Register guild commands with `node --env-file=.dev.vars scripts/register-commands.js`.
 4. For production, set `DISCORD_PUBLIC_KEY`, `DISCORD_APPLICATION_ID`, and `DISCORD_BOT_TOKEN` with `npx wrangler secret put`. Run `npm run deploy` and save the resulting Worker URL as the application's Interactions Endpoint URL in Discord.
 
+The website readers use the shared production origin in `src/website.js`. The category picker reads the public homepage. The published-challenge picker authenticates only at `/api/ticket-challenges`. Set Discord’s Interactions Endpoint URL to the ticket bot’s own Worker. [Ehekatl CTF](https://ehekatl-ctf.polo1st2023.workers.dev/)
+
 Configure the Worker secret `TICKET_CATALOG_TOKEN` with the credential for the website’s read-only catalog. Set its SHA-256 digest as `TICKET_CATALOG_SHA256` on the website. The catalog request carries no user or ticket data.
 
 The Worker sends ticket data only to Discord. Submitted URLs are checked as text. GitHub is used for source hosting only.

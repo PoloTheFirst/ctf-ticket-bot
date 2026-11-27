@@ -1,4 +1,6 @@
-const CATALOG_URL = 'https://ehekatl-ctf.vercel.app/api/ticket-challenges';
+import { WEBSITE_ORIGIN } from './website.js';
+
+const CATALOG_URL = WEBSITE_ORIGIN + '/api/ticket-challenges';
 const PAGE_SIZE = 25;
 
 export async function publishedChallenges(env) {

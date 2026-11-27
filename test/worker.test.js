@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import test from 'node:test';
+import { publishedChallenges } from '../src/catalog.js';
+import { websiteCategories } from '../src/categories.js';
 import worker from '../src/index.js';
 import { challengeDetailsModal } from '../src/new-challenge.js';
 
@@ -138,7 +140,7 @@ function mockCatalog(t, entries, status = 200) {
   const calls = [];
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     calls.push({ url, options });
-    if (url === 'https://ehekatl-ctf.vercel.app/api/ticket-challenges') {
+    if (url === 'https://ehekatl-ctf.polo1st2023.workers.dev/api/ticket-challenges') {
       assert.equal(options.headers.Authorization, 'Bearer test-catalog-key');
       assert.equal(options.redirect, 'manual');
       assert.equal(options.body, undefined);
@@ -292,7 +294,7 @@ test('website failure offers a private retry and other guilds never fetch the ca
   const calls = [];
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     calls.push(url);
-    assert.equal(url, 'https://ehekatl-ctf.vercel.app/');
+    assert.equal(url, 'https://ehekatl-ctf.polo1st2023.workers.dev/');
     assert.deepEqual(options.headers, { Accept: 'text/html' });
     assert.equal(options.body, undefined);
     return new Response(null, { status: 503 });
@@ -316,4 +318,20 @@ test('a final submission needs the creator’s private draft', async t => {
     assert.equal(denied.data.flags, 64);
   }
   assert.deepEqual(calls, []);
+});
+
+test('website readers reject redirects and restrict the catalog credential to the exact endpoint', async t => {
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    requests.push([url, new Headers(options.headers).get('Authorization')]);
+    assert.equal(options.redirect, 'manual');
+    assert.equal(options.method ?? 'GET', 'GET');
+    return Response.redirect('https://elsewhere.invalid/', 307);
+  });
+  await assert.rejects(websiteCategories(), /Category page unavailable/);
+  await assert.rejects(publishedChallenges(catalogEnv), /Ticket catalog is unavailable/);
+  assert.deepEqual(requests, [
+    ['https://ehekatl-ctf.polo1st2023.workers.dev/', null],
+    ['https://ehekatl-ctf.polo1st2023.workers.dev/api/ticket-challenges', 'Bearer test-catalog-key'],
+  ]);
 });
