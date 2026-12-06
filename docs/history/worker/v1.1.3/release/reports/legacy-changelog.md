@@ -32,4 +32,4 @@ The category picked in Discord is carried through to the private draft and revie
 
 - The production public support forum remains unconfigured.
 
-**Git tag / package version: v1.1.3 / 1.1.3.**
+**Version code/name: 1010300 / 1.1.3.**

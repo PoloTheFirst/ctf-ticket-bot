@@ -178,8 +178,9 @@
       "category": "legacy",
       "kind": "record",
       "frozen": true,
-      "sha256": "61c4c96c5c24a7eabec7dcc53e62e0124ca19a08b3edb130ce8349b00ddd4bad",
-      "note": "Existing document preserved during BCM migration."
+      "sha256": "b39b2b48824785e957872a5d8c61039f7da452d5077134be18ee48e40a71f6ae",
+      "note": "Existing document preserved during BCM migration.",
+      "bytes": 1183
     },
     {
       "path": "docs/history/worker/v1.1.3/release/reports/legacy-versions.json",
