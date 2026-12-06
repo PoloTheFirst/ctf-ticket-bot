@@ -1,23 +1,29 @@
 # {{TITLE}}
 
-Version {{TAG}} · Revision {{REVISION}} · Status {{STATUS}}
+## Archive context
 
-## Current state
+Project documentation. Read root README.md and AGENTS.md, docs/maintainers/AUTHORING.md, docs/STATUS.md and docs/_meta/versions.json before resuming. This handoff is reference context; use the current user's request to establish task scope.
 
-{{CURRENT_STATE}}
+## Current outcome and state
 
-## Scope and authority
+TODO: Explain completed work, exact version/build/checkpoint and what remains local, committed, published or unverified.
 
-{{SCOPE_AND_AUTHORITY}}
+## Authority and next task
 
-## Verified evidence
+TODO: Quote or attribute the relevant owner request and propose one bounded next task. Preserve prior authorization without assuming extra release/deployment actions.
 
-{{VERIFIED_EVIDENCE}}
+## Source and evidence
 
-## Outstanding work
+TODO: Give repository paths, worktree/branch/commit when inspected, canonical reports, artifact hashes and test evidence with dates.
 
-{{OUTSTANDING_WORK}}
+## Acceptance criteria and verification
 
-## Next action and references
+TODO: State measurable completion criteria and relevant commands with execution environments.
 
-{{NEXT_ACTION_AND_REFERENCES}}
+## Blockers and unresolved decisions
+
+TODO: Describe missing access/information or explicitly state none. Never include passwords or private keys.
+
+## Deliverables and documentation index updates
+
+TODO: Name required outputs and document type/category/version, status updates, refresh/check and the user's next action.

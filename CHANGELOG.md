@@ -1,35 +1,35 @@
-## v1.1.3 (2026-11-28)
+## v1.1.4 (2026-12-06)
 
-# Preserve the selected category in challenge tickets
+# Versioned maintenance records and release checks
 
-The category picked in Discord is carried through to the private draft and review thread.
+Maintainers can verify the project version, find its operating procedures and detect changes to archived evidence from a local checkout.
 
 ### Added
 
-- A regression check covers selecting Misc after Crypto and submitting without a category input.
+- Added a release registry that preserves all seven existing ticket reports and the previous changelog.
 
 ### Changed
 
-- The form displays the category chosen in the private picker. Use the picker to change categories.
+- The deployment guide now lives under docs/guides. Both npm documentation-check aliases use the shared validator.
 
 ### Fixed
 
-- The first option in the modal could replace the category selected in the picker. The Worker now binds the form to the picker selection when the form opens.
+- None.
 
 ### Removed
 
-- The duplicate category dropdown inside the new-challenge form.
+- Retired the standalone JavaScript documentation checker.
 
 ### Tests
 
-- All 29 local tests passed, including the picker-to-draft regression and compatibility for an older form already open during deployment. The Wrangler dry run passed.
+- `npm test` passed all 29 existing application tests.
 
 ### Verified
 
-- On Worker `d8bd3e66-4e80-40c9-b63b-af31d1e7c97c`, picking Misc once saved Misc on the first draft and in exactly one private thread. All four pre-checks passed. The reviewer action closed and locked the synthetic thread.
+- The version check and the documentation refresh/check passed in the local release checkout.
 
 ### Known limitations
 
-- The production public support forum remains unconfigured.
+- The local tests use simulated Discord and Worker requests. Live interactions and production deployment were outside this release.
 
-**Git tag / package version: v1.1.3 / 1.1.3.**
+**Version code/name: 1010400 / 1.1.4.**

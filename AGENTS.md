@@ -9,3 +9,11 @@
 Start with the [project status](docs/STATUS.md), [release workflow](docs/maintainers/RELEASING.md) and the working tree. The owner selects version targets. Use focused commits, annotated tags and a single current entry in CHANGELOG.md. Keep completed milestones in Git history.
 
 Use the [authoring guide](docs/maintainers/AUTHORING.md) for prompts, reports, guides and handoffs. Preserve finalized evidence and unrelated work. Separate local tests, a deployed Worker, Discord installation and live interaction tests in every release report. Use synthetic examples. Keep credentials, server member details, ticket contents and private URLs out of this public repository.
+
+## Build & Verify
+
+Run the locked check in [Quick Commands](README.md#quick-commands), `python3 tools/version_code.py --check` and `python3 tools/docs/manage.py check` from the checkout root. Follow [the release workflow](docs/maintainers/WORKFLOW.md) and [authoring rules](docs/maintainers/AUTHORING.md) when updating current facts or archived evidence.
+
+## Atelier Cockpit project status
+
+At creation, a milestone or a handoff, run `atelierctl project sync --repo "$PWD" --status 'Short verified status'`. If the CLI is unavailable, commit one verified line in docs/ATELIER_STATUS.md.

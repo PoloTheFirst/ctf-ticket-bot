@@ -10,7 +10,7 @@ New and edited challenges open in private Discord threads. The Worker adds the p
 
 Claim, Request Changes, Approve, and Close & Archive require the role identified by `REVIEWER_ROLE_ID`. The Worker checks membership again when a reviewer submits feedback.
 
-## Local testing
+## Quick Commands
 
 Install Node.js 22 or later, then run `npm ci` and `npm test`. The tests use signed synthetic Discord interactions and mock outgoing Discord requests. They run without account credentials.
 
@@ -30,3 +30,7 @@ The Worker sends ticket data only to Discord. Submitted URLs are checked as text
 ## Maintenance
 
 [Project status](docs/STATUS.md) · [Release notes](CHANGELOG.md) · [Release workflow](docs/maintainers/RELEASING.md) · [Authoring and templates](docs/maintainers/AUTHORING.md)
+
+[Operating procedures](docs/OPERATIONS.md) · [Release checks](docs/maintainers/WORKFLOW.md) · [Current status](docs/STATUS.md)
+
+[Project license](LICENSE) · MIT. Governance tools carry separate [license terms](tools/docs/COPYING).

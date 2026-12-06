@@ -1,23 +1,29 @@
 # {{TITLE}}
 
-Version {{TAG}} · Revision {{REVISION}} · Status {{STATUS}}
+## Archive context
+
+Project documentation. Read root README.md and AGENTS.md, docs/maintainers/AUTHORING.md, docs/STATUS.md and docs/_meta/versions.json. A historical guide does not establish current server/account state or authorize deployment.
 
 ## Purpose and applicability
 
-{{PURPOSE_AND_APPLICABILITY}}
+TODO: Describe outcome, supported version/checkpoint and circumstances where this guide applies.
 
 ## Prerequisites and execution locations
 
-{{PREREQUISITES_AND_EXECUTION_LOCATIONS}}
+TODO: List required access, tools, backups and configuration. Label each relevant client/server environment and every placeholder requiring replacement. Do not include secrets.
 
 ## Steps and expected results
 
-{{STEPS_AND_EXPECTED_RESULTS}}
+TODO: Give ordered steps, each with execution location, exact command/action and expected result or check. Identify the shell, host and working directory for each command.
 
-## Verification and recovery
+## Troubleshooting and recovery
 
-{{VERIFICATION_AND_RECOVERY}}
+TODO: Explain likely failures, diagnosis and rollback/recovery without destroying unrelated changes.
 
-## References
+## Validation and references
 
-{{REFERENCES}}
+TODO: Record last validation date/environment/version, commands/results, untested steps and authoritative sources.
+
+## Maintenance and next action
+
+TODO: Explain when this guide must be rechecked and any outstanding action. Require documentation index refresh/check after editing.

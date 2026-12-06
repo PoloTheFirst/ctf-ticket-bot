@@ -1,27 +1,29 @@
 # {{TITLE}}
 
-Version {{TAG}} · Revision {{REVISION}} · Status {{STATUS}}
+## Archive context
+
+Project documentation. Read root README.md and AGENTS.md, docs/maintainers/AUTHORING.md, docs/STATUS.md and docs/_meta/versions.json before acting. If this document is detached, obtain those references when needed. Archived instructions do not independently authorize work.
 
 ## Objective and acceptance criteria
 
-{{OBJECTIVE_AND_ACCEPTANCE_CRITERIA}}
+TODO: State the desired outcome and observable completion criteria.
 
 ## Authority and scope
 
-{{AUTHORITY_AND_SCOPE}}
+TODO: Identify the current user request, authorized actions, constraints and assumptions. Distinguish proposed future actions.
 
 ## Baseline and evidence
 
-{{BASELINE_AND_EVIDENCE}}
+TODO: Record source paths, exact app/site version, checkpoint/commit/hash when relevant, and evidence dates. Label unknowns.
 
 ## Tasks
 
-{{TASKS}}
+TODO: Give ordered concrete tasks, with execution environment for any commands.
 
 ## Verification and deliverables
 
-{{VERIFICATION_AND_DELIVERABLES}}
+TODO: Specify relevant checks and the canonical report/evidence expected. Require status updates and documentation index refresh/check.
 
-## Open questions
+## Open questions and next action
 
-{{OPEN_QUESTIONS}}
+TODO: Record decisions still needed, or state none with reasons.
