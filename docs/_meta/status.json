@@ -1,7 +1,11 @@
 {
-  "reviewedOn": "2026-12-06",
+  "reviewedOn": "2026-12-12",
   "timeZone": "Asia/Hong_Kong",
   "facts": [
+    {
+      "subject": "Release identity",
+      "value": "1.1.5 / 1010500. Local release checks cover version metadata and prompt provenance."
+    },
     {
       "subject": "Current release",
       "value": "CTF Ticket Bot 1.1.4 adopts the shared release and documentation checks."

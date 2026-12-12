@@ -7,3 +7,11 @@ node_modules/
 .DS_Store
 .env.local
 !.env.example
+
+# Keep local credentials and private prompt sources out of the index.
+*.pem
+*.key
+*.jks
+*.p12
+docs/prompts/local/
+!.env.template

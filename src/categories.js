@@ -8,7 +8,7 @@ export async function websiteCategories(env) {
   }
   const categories = new Set();
   let name = '';
-  const page = new HTMLRewriter().on('.journal-body ul.inventory > li', {
+  const page = new globalThis.HTMLRewriter().on('.journal-body ul.inventory > li', {
     element(item) {
       name = '';
       item.onEndTag(() => {

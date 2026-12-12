@@ -1,35 +1,40 @@
-## v1.1.4 (2026-12-06)
+## v1.1.5 (2026-12-12)
 
-# Versioned maintenance records and release checks
+# Check release records for CTF Ticket Bot
 
-Maintainers can verify the project version, find its operating procedures and detect changes to archived evidence from a local checkout.
+The worker now checks its release evidence alongside its existing JavaScript tests.
 
 ### Added
 
-- Added a release registry that preserves all seven existing ticket reports and the previous changelog.
+- Added CI checks with Ruff, mypy and Taplo.
+- Adopted ESLint 10 with zero warnings and a tracked baseline of 2 existing findings.
+- Added regression tests for version codes, the active release and SHA-256 prompt verification.
 
 ### Changed
 
-- The deployment guide now lives under docs/guides. Both npm documentation-check aliases use the shared validator.
+- Applied the same JavaScript rules to the bot and category data in CI.
+- Applied the shared project blueprint and updated the agent instructions for the lint and governance checks.
 
 ### Fixed
 
-- None.
+- Made missing prompt records and inconsistent release identifiers fail the local release checks.
 
 ### Removed
 
-- Retired the standalone JavaScript documentation checker.
+- Archived the previous changelog at `docs/history/worker/v1.1.4/release/reports/previous-changelog.txt`.
 
 ### Tests
 
-- `npm test` passed all 29 existing application tests.
+- Check Python with `ruff check`, `ruff format --check` and mypy. Validate TOML with `taplo fmt --check`.
+- Run `node --test eslint-rules.test.mjs eslint-ratchet.test.mjs` and `npm run lint`.
+- Run `python3 -m unittest discover -s tools -p test_release.py -v` and `python3 tools/docs/manage.py check`.
 
 ### Verified
 
-- The version check and the documentation refresh/check passed in the local release checkout.
+- The archived notes preserve the previous changelog bytes. The release registry pairs 1.1.5 with 1010500.
 
 ### Known limitations
 
-- The local tests use simulated Discord and Worker requests. Live interactions and production deployment were outside this release.
+- Local checks cover the checkout. Published tags, release notes and remote CI require separate verification.
 
-**Version code/name: 1010400 / 1.1.4.**
+**Version code/name: 1010500 / 1.1.5.**

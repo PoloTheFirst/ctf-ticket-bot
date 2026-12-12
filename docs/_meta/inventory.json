@@ -18,7 +18,7 @@
       "category": "governance",
       "kind": "guide",
       "frozen": false,
-      "sha256": "9288efc5db6435206dba33fe48e646be14cd887566d5e23e9704a18ac3176b72",
+      "sha256": "7f2656f109ca878a9575ebe59ac7a82efccca08156a32d8339e0ecf72cc7d2ce",
       "note": "Existing document preserved during BCM migration."
     },
     {
@@ -201,6 +201,16 @@
       "frozen": true,
       "sha256": "22f1f47cb06c5499064e75f295d50a6aa4f139ff20af501927ee471873055872",
       "note": "Existing document preserved during BCM migration."
+    },
+    {
+      "path": "docs/history/worker/v1.1.4/release/reports/previous-changelog.txt",
+      "originalPath": "docs/history/worker/v1.1.4/release/reports/previous-changelog.txt",
+      "version": "1.1.4",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "903f576e928fd48eb124e757b9eab034b7035fd58b4b8351b703cdb124115c66",
+      "note": "Archived release notes."
     }
   ],
   "pinnedRootMarkdown": [],

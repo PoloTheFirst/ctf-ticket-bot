@@ -5,9 +5,11 @@ project:
   lifecycle: active
   github: "PoloTheFirst/ctf-ticket-bot"
 blueprint:
+  version: "1.11.0"
   archetype: "bots-and-automation"
   tier: "public-oss"
-  skills: []
+  skills:
+    - skills/project-blueprint
 docs:
   index: README.md
   include:
@@ -36,3 +38,11 @@ versions:
     transform: bcm_version_code
 couplings: []
 links: []
+
+governance:
+  waiver_baseline: 1
+  waivers:
+    - {"rule": "ATELIER-DOC-005", "path": "docs/history/worker/v1.1.3/release/reports/legacy-changelog.md", "expires": "2027-01-31", "reason": "Published historical metadata was already normalized in 50b3d98. Preserve the checked-out bytes during this migration and recheck against the next tag."}
+  adapters: [codex, antigravity, dsh]
+  public_repo: true
+  sync_managed_blocks: true
