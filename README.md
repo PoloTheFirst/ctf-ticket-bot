@@ -12,7 +12,7 @@ Claim, Request Changes, Approve, and Close & Archive require the role identified
 
 ## Quick Commands
 
-Install Node.js 22 or later, then run `npm ci` and `npm test`. The tests use signed synthetic Discord interactions and mock outgoing Discord requests. They run without account credentials.
+Use Node.js 22.19 or later for Wrangler 4. Run `npm ci` and `npm test`. The tests use signed synthetic Discord interactions and mock outgoing Discord requests. They run without account credentials.
 
 ## Configuration
 

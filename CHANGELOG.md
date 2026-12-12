@@ -17,6 +17,7 @@ The worker now checks its release evidence alongside its existing JavaScript tes
 
 ### Fixed
 
+- Upgraded the Wrangler development toolchain to 4.173.1 to resolve High advisories in its transitive dependencies. The Discord runtime dependency is unchanged.
 - Made missing prompt records and inconsistent release identifiers fail the local release checks.
 
 ### Removed
@@ -25,16 +26,18 @@ The worker now checks its release evidence alongside its existing JavaScript tes
 
 ### Tests
 
+- Run `npm ci`, `npm audit --audit-level=high`, `npm test` and `npx wrangler deploy --dry-run`.
 - Check Python with `ruff check`, `ruff format --check` and mypy. Validate TOML with `taplo fmt --check`.
 - Run `node --test eslint-rules.test.mjs eslint-ratchet.test.mjs` and `npm run lint`.
 - Run `python3 -m unittest discover -s tools -p test_release.py -v` and `python3 tools/docs/manage.py check`.
 
 ### Verified
 
+- The updated lockfile passed the high-severity npm audit gate.
 - The archived notes preserve the previous changelog bytes. The release registry pairs 1.1.5 with 1010500.
 
 ### Known limitations
 
-- Local checks cover the checkout. Published tags, release notes and remote CI require separate verification.
+- No Cloudflare deployment or live Discord interaction was performed.
 
 **Version code/name: 1010500 / 1.1.5.**

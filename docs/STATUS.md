@@ -11,12 +11,12 @@ Reviewed 2026-12-12 (Asia/Hong_Kong).
 
 ## Current release
 
-CTF Ticket Bot 1.1.4 adopts the shared release and documentation checks.
+CTF Ticket Bot 1.1.5 uses Wrangler 4.173.1 for local development and packaging.
 
 ## Local verification
 
-29 existing synthetic application tests passed in this checkout. All external package versions in the lockfile were preserved.
+The lockfile passes npm audit at the High threshold. The tests use synthetic Discord interactions.
 
 ## Next steps
 
-1. Review the local release branch before any publication or deployment.
+1. Verify a production deployment separately if requested.

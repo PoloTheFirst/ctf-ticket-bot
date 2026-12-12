@@ -16,7 +16,7 @@
     "discord-interactions": "^3.4.0"
   },
   "devDependencies": {
-    "wrangler": "^3.90.0",
+    "wrangler": "4.173.1",
     "eslint": "10.17.0",
     "@eslint/js": "10.0.1",
     "@eslint/json": "2.1.2",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "b043ff457b946a4e500c9662e73b2be4c3d440dc50c05d693afba39e62a0c583",
+  "fingerprint": "47c110831eab0b20465fa8773db673828aaab2ac4e5e83ee338b7f7d03532b66",
   "files": [
     {
       "version": "current-source",
@@ -39,8 +39,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": ".agent/workflows/atelier-release.md",
-      "sha256": "b911d077ab939cc32e18180aa93badafd1cd45b3b233cfaef7aff6aef3966659",
-      "bytes": 1186
+      "sha256": "41482bcc0d340cb03006d56195edd8df1d26581b650a28ef7f0a394d78678869",
+      "bytes": 3708
     },
     {
       "version": "current-source",
@@ -79,8 +79,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "CHANGELOG.md",
-      "sha256": "a94aceb3d37fb9ab6ce598fbf50759c325760e3ed3d8b8151ee96de411385236",
-      "bytes": 1428
+      "sha256": "f8f35ae6b520fdc017992308322847b987b9bdca4caf6f9d647008608b33e838",
+      "bytes": 1709
     },
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "3234226aaa9eb09556fc8701e6816544f0b0f27ba90c64ff4679d30297d94f14",
-      "bytes": 3791
+      "sha256": "f09d199e855eccad3cd5c06c0686cbd4b5d202c1bd1bf68f1a5e38559d1164cd",
+      "bytes": 3800
     },
     {
       "version": "current-source",
@@ -152,8 +152,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/status.json",
-      "sha256": "9d6803c9045d3b833664f30d043a83607b05172d81686a6ca1a6bd52ae3ec2c8",
-      "bytes": 666
+      "sha256": "5a6671f2a5e1901eb6da39f140d2d527a65aadbe35385a256df3ffb0cf02f991",
+      "bytes": 631
     },
     {
       "version": "current-source",
@@ -173,8 +173,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/adr/0001-record-architecture-decisions.md",
       "originalPath": "docs/adr/0001-record-architecture-decisions.md",
-      "sha256": "f9480aadf12edc4ecf5b91a978db42a2ebb5ca530dc13a31e13b072c35a442b0",
-      "bytes": 459
+      "sha256": "398626f1eccf4046331b6bbbc26d6cd6bb5b5386adcb2a598cb3b627c05777fd",
+      "bytes": 477
     },
     {
       "version": "current-source",

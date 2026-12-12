@@ -1,5 +1,7 @@
 # Record architecture decisions
 
+Status: Accepted
+
 ## Context
 
 Changes to the archive, runtime or external integrations can affect what operators need to verify across releases.
