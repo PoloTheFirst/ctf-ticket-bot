@@ -5,7 +5,7 @@ import {
   verifyKey,
 } from 'discord-interactions';
 
-import { publishedChallenges, showPicker } from './catalog.js';
+import { EDIT_PREFIX, isCatalogId, publishedChallenges, showPicker } from './catalog.js';
 import { DISCORD_API, updateInteractionReply } from './discord.js';
 import { categoryFingerprint, readCategoryOptions, resolvePickedCategory, showCategoryPicker } from './category-picker.js';
 import { challengeDetailsId, challengeDetailsModal, draftMessage, newChallengeId, pickedChallengeDetailsId, previousChallengeId, readDraft, submissionModal } from './new-challenge.js';
@@ -566,9 +566,15 @@ export default {
     const opensCatalog = customId === 'ticket_type_select' && interaction.data.values?.[0] === 'modify_challenge';
     const paging = /^catalog_page:(-?\d+)$/.exec(customId);
     const selectsChallenge = customId === 'published_challenge';
-    if (opensCatalog || paging || selectsChallenge || customId.startsWith('modal_modify_challenge:')) {
+    const editsChallenge = customId.startsWith(EDIT_PREFIX);
+    if (opensCatalog || paging || selectsChallenge || editsChallenge) {
       if (!env.TICKET_GUILD_ID || interaction.guild_id !== env.TICKET_GUILD_ID) {
         return jsonResponse({ type: 4, data: { flags: 64, content: 'Open this picker in the configured CTF server.' } });
+      }
+      const values = interaction.data.values;
+      if ((selectsChallenge && (!Array.isArray(values) || values.length !== 1 || !isCatalogId(values[0]))) ||
+          (editsChallenge && !isCatalogId(customId.slice(EDIT_PREFIX.length)))) {
+        return jsonResponse({ type: 4, data: { flags: 64, content: 'Invalid selection. Run /ticket to choose again.' } });
       }
     }
     if (interaction.type === InteractionType.MESSAGE_COMPONENT && (opensCatalog || paging)) {
@@ -580,7 +586,7 @@ export default {
     if (interaction.type === InteractionType.MESSAGE_COMPONENT && selectsChallenge) {
       const id = interaction.data.values[0];
       const modal = buildModal('modify_challenge');
-      modal.custom_id += ':' + id;
+      modal.custom_id = EDIT_PREFIX + id;
       return jsonResponse({ type: InteractionResponseType.MODAL, data: modal });
     }
 

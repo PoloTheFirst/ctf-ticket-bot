@@ -1,1 +1,1 @@
-Local v1.1.5 (1010500) candidate passed project checks, full lint, governance and secret scanning. Publication awaits approval.
+Worker 1.1.5 passed 48 local tests, the offline guild command preview and a local Worker dry run. The signed picker replay produced the same private choices twice. Invalid selections stayed private and created no tickets. Production bindings, Discord registration and deployment remain separate checks.

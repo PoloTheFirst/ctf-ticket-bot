@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "interaction": {
+    "id": "synthetic-picker",
+    "type": 3,
+    "guild_id": "test-guild",
+    "member": {
+      "user": {
+        "id": "synthetic-author"
+      },
+      "roles": []
+    },
+    "data": {
+      "custom_id": "ticket_type_select",
+      "values": [
+        "modify_challenge"
+      ]
+    }
+  },
+  "catalog": {
+    "challenges": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "title": "Example",
+        "category": "Misc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+  <title>Ehekatl · sealed ticket</title>
+  <g stroke="#67492e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-14 256 256)">
+    <path d="M62 148h388v75a35 35 0 0 0 0 70v74H62v-74a35 35 0 0 0 0-70Z" fill="#c39963"/>
+    <path d="M62 132h388v75a35 35 0 0 0 0 70v74H62v-74a35 35 0 0 0 0-70Z" fill="#ffefd3"/>
+    <path d="M87 191v-35h338v35q-56 51 0 101v35H87v-35q56-50 0-101Z" fill="none" stroke="#ba8f51" stroke-width="5"/>
+    <path d="M339 156v172" stroke="#94613f" stroke-width="6" stroke-dasharray="8 14"/>
+    <path d="M361 210l18-31 18 31-18 31Z" fill="#dbad60" stroke-width="5"/>
+    <path d="M142 186h142M146 207h80m-80 25h45" stroke="#a48057" stroke-width="6"/>
+    <path d="M246 293l-40 107 46-17 23 43 26-119Z" fill="#527361"/>
+    <path d="M301 305l15 92 28-35 44 10-65-93Z" fill="#779276"/>
+    <circle cx="274" cy="279" r="75" fill="#e5ba67"/>
+    <circle cx="274" cy="279" r="62" fill="#fff4d9" stroke-width="4"/>
+    <g transform="translate(274 275) scale(.86)"><path d="M-7 33Q-17 61-2 79" stroke="#80623c" stroke-width="8" fill="none"/><path transform="rotate(0)" d="M0 0C-23-17-45-30-31-50Q-19-64 0-47Q19-64 31-50C45-30 23-17 0 0Z" stroke="#42533c" stroke-width="5" fill="#8da373"/><path transform="rotate(90)" d="M0 0C-23-17-45-30-31-50Q-19-64 0-47Q19-64 31-50C45-30 23-17 0 0Z" stroke="#42533c" stroke-width="5" fill="#647c55"/><path transform="rotate(180)" d="M0 0C-23-17-45-30-31-50Q-19-64 0-47Q19-64 31-50C45-30 23-17 0 0Z" stroke="#42533c" stroke-width="5" fill="#5f794e"/><path transform="rotate(270)" d="M0 0C-23-17-45-30-31-50Q-19-64 0-47Q19-64 31-50C45-30 23-17 0 0Z" stroke="#42533c" stroke-width="5" fill="#819859"/><circle r="8" fill="#ffe5a0" stroke="none"/></g>
+    </g>
+  </g>
+</svg>

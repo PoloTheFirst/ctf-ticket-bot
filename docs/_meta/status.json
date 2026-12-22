@@ -1,7 +1,11 @@
 {
-  "reviewedOn": "2026-12-12",
+  "reviewedOn": "2026-12-23",
   "timeZone": "Asia/Hong_Kong",
   "facts": [
+    {
+      "subject": "Checkout verification",
+      "value": "Worker 1.1.5 passed 48 local tests, the offline guild command preview and a local Worker dry run. The signed picker replay produced the same private choices twice. Invalid selections stayed private and created no tickets. Production bindings, Discord registration and deployment remain separate checks."
+    },
     {
       "subject": "Release identity",
       "value": "1.1.5 / 1010500. Local release checks cover version metadata and prompt provenance."

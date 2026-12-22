@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "47c110831eab0b20465fa8773db673828aaab2ac4e5e83ee338b7f7d03532b66",
+  "fingerprint": "bcba107f05531077661ad851a4a2f43a6193ba3e3d58d94413ae8087e9219687",
   "files": [
     {
       "version": "current-source",
@@ -9,8 +9,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": ".agent/rules/atelier-standards.md",
-      "sha256": "6f0b49c5e123b31b62b00a6e63e8d27df6f0867f2c0d9063786ea40a470bc577",
-      "bytes": 640
+      "sha256": "bfdfe6cbe0f188dda5dfd867d89aeb6095d4f683681b8c1660aeafc5df9e58e5",
+      "bytes": 2224
     },
     {
       "version": "current-source",
@@ -39,8 +39,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": ".agent/workflows/atelier-release.md",
-      "sha256": "41482bcc0d340cb03006d56195edd8df1d26581b650a28ef7f0a394d78678869",
-      "bytes": 3708
+      "sha256": "ebede9664b70b39234eca159f0d667d96a92f960d91265907ea38ca422eddcfc",
+      "bytes": 8459
     },
     {
       "version": "current-source",
@@ -49,8 +49,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": ".dsh/atelier-preamble.md",
-      "sha256": "4796d41ecc6c95d5effd27bdf6f60aad9a090e4a391699f688c543a383aeffbd",
-      "bytes": 627
+      "sha256": "6653cd2459fe7524978056707b50e940fdca6ed26d13706dccb212e7fa8b7d61",
+      "bytes": 2211
     },
     {
       "version": "current-source",
@@ -69,8 +69,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "AGENTS.md",
-      "sha256": "49201f24c268fd16af27e8a33ecd6ab638ecf3189f635f53eacf020a1553824b",
-      "bytes": 2695
+      "sha256": "6f26c4d8a079a253cafab446706e0f62f87185d97ed2b21c4b8e3dd2768a8c42",
+      "bytes": 4616
     },
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "f09d199e855eccad3cd5c06c0686cbd4b5d202c1bd1bf68f1a5e38559d1164cd",
-      "bytes": 3800
+      "sha256": "08e06983665965b62f6def7286cc2459ae2a41ed4f709bac49cf539724fa200d",
+      "bytes": 6284
     },
     {
       "version": "current-source",
@@ -110,8 +110,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/ARCHITECTURE.md",
       "originalPath": "docs/ARCHITECTURE.md",
-      "sha256": "39f2d814e71836f6d4f587ea70350a15363fdb5ae5379dbe654da001ca08d66d",
-      "bytes": 509
+      "sha256": "8b7c7a0125f92cc0f3811dc21b1ada64e3e4118fa100533bbca957bfb0adb6d0",
+      "bytes": 2546
     },
     {
       "version": "current-source",
@@ -121,8 +121,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/ATELIER_STATUS.md",
       "originalPath": "docs/ATELIER_STATUS.md",
-      "sha256": "f65f54e7b6789ede87617aecd4cf8422a97622c65837976c27cc89fa6b02dbea",
-      "bytes": 128
+      "sha256": "21da0141743467beb049f1fc8278a996e06def9a67c80c72c6b0c589756a03da",
+      "bytes": 303
     },
     {
       "version": "current-source",
@@ -152,8 +152,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/status.json",
-      "sha256": "5a6671f2a5e1901eb6da39f140d2d527a65aadbe35385a256df3ffb0cf02f991",
-      "bytes": 631
+      "sha256": "0d89259b79ff153e44e542221866ba3f4b76b8025c88f2bae67a5975ca51ce2a",
+      "bytes": 1006
     },
     {
       "version": "current-source",

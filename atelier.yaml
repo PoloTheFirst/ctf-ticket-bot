@@ -1,9 +1,26 @@
-schema_version: 1
+schema_version: 2
 project:
   id: "ctf-ticket-bot"
   name: "CTF Ticket Bot"
   lifecycle: active
   github: "PoloTheFirst/ctf-ticket-bot"
+  platform: bot
+  expected_branch: main
+maintenance:
+  profile: ehekatl-universe
+  cadence: standard
+  purpose: ctf
+  release_track: stable
+  docs_synced_version: "1.1.5"
+  standards:
+    backend: javascript
+    icon: assets/ctf-ticket-bot.png
+    design_system: native
+    agent_surface: api
+    lint_profile: strict
+  components:
+    - {id: ticket-worker, surface: worker, version_rule: lockstep}
+    - {id: guild-commands, surface: cli, version_rule: lockstep}
 blueprint:
   version: "1.11.0"
   archetype: "bots-and-automation"
@@ -46,3 +63,7 @@ governance:
   adapters: [codex, antigravity, dsh]
   public_repo: true
   sync_managed_blocks: true
+
+services:
+  github:
+    repo: PoloTheFirst/ctf-ticket-bot

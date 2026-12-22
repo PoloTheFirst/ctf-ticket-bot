@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { generateKeyPairSync, sign } from 'node:crypto';
+import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { publishedChallenges } from '../src/catalog.js';
+import { catalogStatus, publishedChallenges } from '../src/catalog.js';
 import { websiteCategories } from '../src/categories.js';
 import worker from '../src/index.js';
 import { challengeDetailsModal } from '../src/new-challenge.js';
@@ -132,9 +133,96 @@ test('platform tickets still go to the forum without challenge checks', async t 
 });
 
 const catalogEnv = { ...env, CTF_SITE: { fetch: async () => { throw new Error("Unexpected site read"); } }, TICKET_GUILD_ID: 'test-guild', TICKET_CATALOG_TOKEN: 'test-catalog-key' };
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/ticket-v1.json', import.meta.url), 'utf8'));
+
+test('replaying a signed picker event twice returns the same private choices without creating tickets', async t => {
+  assert.equal(fixture.version, 1);
+  const calls = mockCatalog(t, fixture.catalog.challenges);
+  const event = signedRequest({ ...fixture.interaction, token: randomUUID() });
+  for (const request of [event.clone(), event]) {
+    const background = [];
+    const response = await worker.fetch(request, catalogEnv, { waitUntil: job => background.push(job) });
+    await Promise.all(background);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { type: 5, data: { flags: 64 } });
+  }
+  assert.deepEqual(calls.map(call => call.options.method), ['GET', 'PATCH', 'GET', 'PATCH']);
+  assert.equal(calls[1].url, calls[3].url);
+  assert.match(calls[1].url, /messages\/@original$/);
+  assert.equal(calls[1].options.body, calls[3].options.body);
+  const picker = JSON.parse(calls[1].options.body).components[0].components[0];
+  assert.deepEqual(picker.options.map(({ value, label, description }) =>
+    ({ id: value, title: label, category: description })), fixture.catalog.challenges);
+});
+
+test('catalog diagnostics return stable remedies without raw events or server data', async () => {
+  for (const [code, reply] of [
+    ['OK', () => Response.json(fixture.catalog)],
+    ['CREDENTIALS', null],
+    ['CREDENTIALS', () => new Response('private detail', { status: 401 })],
+    ['STALE', () => Response.json(fixture.catalog, { headers: { Age: '120' } })],
+    ['OK', () => Response.json(fixture.catalog, { headers: { Age: '0' } })],
+    ['INVALID', () => Response.json(fixture.catalog, { headers: { Age: '0, 120' } })],
+    ['INVALID', () => Response.json({ challenges: [{ title: 'private detail' }] })],
+    ['INVALID', () => new Response('private detail')],
+    ['UNAVAILABLE', () => { throw new Error('private detail'); }],
+  ]) {
+    const result = await catalogStatus(reply ? { ...catalogEnv, CTF_SITE: { fetch: reply } } : {});
+    assert.equal(result.version, 1);
+    assert.equal(result.target, 'CTF_SITE/api/ticket-challenges');
+    assert.ok(Number.isFinite(Date.parse(result.observedAt)));
+    assert.equal(result.code, code);
+    assert.ok(result.nextAction.length > 0);
+    assert.equal(result.count, code === 'OK' ? 1 : null);
+    assert.doesNotMatch(JSON.stringify(result), /test-catalog-key|private detail|Example|synthetic/);
+  }
+});
+
 const choices = Array.from({ length: 28 }, (_, i) => ({
   id: 'id-' + i, title: 'Challenge ' + i, category: 'Misc',
 }));
+
+test('reject ambiguous catalog rows before offering a private choice', async t => {
+  const calls = captureRequests(t);
+  const [first] = choices;
+  let rows;
+  t.mock.method(catalogEnv.CTF_SITE, 'fetch', async () => Response.json({ challenges: rows }));
+  for (const bad of [{ ...first, title: 'private detail' }, { ...first, id: 'id-0:other' },
+    { ...first, id: 'x'.repeat(78) }, { id: 'valid', title: '  ' }]) {
+    rows = [...choices, bad];
+    assert.equal((await catalogStatus(catalogEnv)).code, 'INVALID');
+    const ack = await interact(3, 'ticket_type_select', author, {}, catalogEnv, ['modify_challenge']);
+    assert.equal(ack.data.flags, 64);
+    const reply = calls.at(-1);
+    assert.equal(reply.method, 'PATCH');
+    assert.deepEqual(reply.body.components, []);
+    assert.match(reply.body.content, /unavailable/);
+    assert.doesNotMatch(JSON.stringify(reply.body), /private detail|id-0/);
+  }
+  assert.equal(calls.length, 4);
+});
+
+test('malformed picker and edit IDs cannot open an unrelated ticket', async t => {
+  const calls = captureRequests(t);
+  const reads = t.mock.method(catalogEnv.CTF_SITE, 'fetch', async () => Response.json({ challenges: choices }));
+  for (const [type, customId, values] of [
+    [3, 'published_challenge', []],
+    [3, 'published_challenge', 'x'],
+    [3, 'published_challenge', ['id-0', 'id-1']],
+    [3, 'published_challenge', ['id-0:other']],
+    [5, 'modal_modify_challenge:', []],
+    [5, 'modal_modify_challenge:id-0:other', []],
+  ]) {
+    const result = await interact(type, customId, author, {}, catalogEnv, values);
+    assert.equal(result.type, 4);
+    assert.equal(result.data.flags, 64);
+    assert.match(result.data.content, /choose again/);
+  }
+  const modal = await interact(3, 'published_challenge', author, {}, catalogEnv, ['x'.repeat(77)]);
+  assert.equal(modal.data.custom_id.length, 100);
+  assert.equal(reads.mock.callCount(), 0);
+  assert.deepEqual(calls, []);
+});
 
 function mockCatalog(t, entries, status = 200) {
   const calls = [];
