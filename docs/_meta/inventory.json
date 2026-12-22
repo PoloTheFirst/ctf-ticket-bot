@@ -211,6 +211,17 @@
       "frozen": true,
       "sha256": "903f576e928fd48eb124e757b9eab034b7035fd58b4b8351b703cdb124115c66",
       "note": "Archived release notes."
+    },
+    {
+      "path": "docs/history/v1.1.5/CHANGELOG.md",
+      "originalPath": "docs/history/v1.1.5/CHANGELOG.md",
+      "version": "1.1.5",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "f8f35ae6b520fdc017992308322847b987b9bdca4caf6f9d647008608b33e838",
+      "bytes": 1709,
+      "note": "Verbatim changelog preserved when preparing the next development patch."
     }
   ],
   "pinnedRootMarkdown": [],

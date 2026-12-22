@@ -1,43 +1,38 @@
-## v1.1.5 (2026-12-12)
+## v1.1.6-dev.1 (2026-12-23)
 
-# Check release records for CTF Ticket Bot
+# Choose a ticket entry point
 
-The worker now checks its release evidence alongside its existing JavaScript tests.
+The ticket guide separates member and server manager actions.
+
+Development notes
+-----------------
 
 ### Added
 
-- Added CI checks with Ruff, mypy and Taplo.
-- Adopted ESLint 10 with zero warnings and a tracked baseline of 2 existing findings.
-- Added regression tests for version codes, the active release and SHA-256 prompt verification.
+- A source badge and documentation record for 1.1.6-dev.1.
 
 ### Changed
 
-- Applied the same JavaScript rules to the bot and category data in CI.
-- Applied the shared project blueprint and updated the agent instructions for the lint and governance checks.
+- Distinguish the personal request form from the shared launcher and link the setup and troubleshooting guides.
 
 ### Fixed
 
-- Upgraded the Wrangler development toolchain to 4.173.1 to resolve High advisories in its transitive dependencies. The Discord runtime dependency is unchanged.
-- Made missing prompt records and inconsistent release identifiers fail the local release checks.
+- Distinguish the working version from the published download in the project introduction.
 
 ### Removed
 
-- Archived the previous changelog at `docs/history/worker/v1.1.4/release/reports/previous-changelog.txt`.
+- No features were removed.
 
 ### Tests
 
-- Run `npm ci`, `npm audit --audit-level=high`, `npm test` and `npx wrangler deploy --dry-run`.
-- Check Python with `ruff check`, `ruff format --check` and mypy. Validate TOML with `taplo fmt --check`.
-- Run `node --test eslint-rules.test.mjs eslint-ratchet.test.mjs` and `npm run lint`.
-- Run `python3 -m unittest discover -s tools -p test_release.py -v` and `python3 tools/docs/manage.py check`.
+- Check the current version, build code, documentation catalog and local links.
 
 ### Verified
 
-- The updated lockfile passed the high-severity npm audit gate.
-- The archived notes preserve the previous changelog bytes. The release registry pairs 1.1.5 with 1010500.
+- The previous changelog is preserved in [v1.1.5](docs/history/v1.1.5/CHANGELOG.md).
 
 ### Known limitations
 
-- No Cloudflare deployment or live Discord interaction was performed.
+- This is a local development build. The published release remains v1.1.5.
 
-**Version code/name: 1010500 / 1.1.5.**
+**Version code/name: 1010501 / 1.1.6-dev.1.**

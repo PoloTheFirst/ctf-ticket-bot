@@ -5,14 +5,16 @@
 <p align="center"><strong>Open a private challenge review or ask for help in a public Discord thread.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.5-275866" alt="Version 1.1.5">
+  <img src="https://img.shields.io/badge/source-1.1.6--dev.1-275866" alt="Source 1.1.6-dev.1">
   <img src="https://img.shields.io/badge/platform-Discord-396c64" alt="Platform Discord">
   <img src="https://img.shields.io/badge/runtime-Cloudflare_Workers-806530" alt="Runtime Cloudflare Workers">
 </p>
 
-## Open a ticket · 1.1.5
+## Open a ticket · 1.1.6-dev.1
 
-**v1.1.5 (1010500)** · The Cloudflare Worker checks signed interactions and reads published challenge labels from the Ehekatl catalog.
+**Unreleased** · Build 1010501 · [Published v1.1.5](docs/history/v1.1.5/CHANGELOG.md)
+
+The Cloudflare Worker checks signed interactions and reads published challenge labels from the Ehekatl catalog.
 
 | To start | In Discord |
 | --- | --- |
