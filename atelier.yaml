@@ -57,9 +57,8 @@ couplings: []
 links: []
 
 governance:
-  waiver_baseline: 1
-  waivers:
-    - {"rule": "ATELIER-POL-005", "approval_ref": "docs/prompts/v1.1.6-dev.1/INDEX.md#changelog-archive-approval", "path": "eslint-suppressions.json", "expires": "2027-01-31", "reason": "Owner approved moving the single heading exception from CHANGELOG.md to docs/history/v1.1.5/CHANGELOG.md without changing published bytes or increasing the count. Remove after the ledger move leaves the comparison window."}
+  waiver_baseline: 0
+  waivers: []
   adapters: [codex, antigravity, dsh]
   public_repo: true
   sync_managed_blocks: true

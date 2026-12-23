@@ -29,6 +29,7 @@ Development notes
 
 ### Verified
 
+- All 49 Worker tests passed with local fixtures. The guild command preview and package dry run completed without contacting Discord.
 - The previous changelog is preserved in [v1.1.5](docs/history/v1.1.5/CHANGELOG.md).
 
 ### Known limitations

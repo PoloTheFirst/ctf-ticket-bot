@@ -3,19 +3,31 @@
   "timeZone": "Asia/Hong_Kong",
   "facts": [
     {
-      "subject": "Checkout verification",
-      "value": "Worker 1.1.5 passed 48 local tests, the offline guild command preview and a local Worker dry run. The signed picker replay produced the same private choices twice. Invalid selections stayed private and created no tickets. Production bindings, Discord registration and deployment remain separate checks."
+      "subject": "Working version",
+      "value": "Unreleased development build 1.1.6-dev.1 (code 1010501)."
     },
     {
-      "subject": "Release identity",
-      "value": "1.1.5 / 1010500. Local release checks cover version metadata and prompt provenance."
-    },
-    {
-      "subject": "Current release",
-      "value": "CTF Ticket Bot 1.1.5 uses Wrangler 4.173.1 for local development and packaging."
+      "subject": "Published version",
+      "value": "GitHub Latest remains [v1.1.5](history/v1.1.5/CHANGELOG.md)."
     },
     {
       "subject": "Local verification",
+      "value": "All 49 Worker tests passed with local fixtures. The guild command preview and package dry run completed without contacting Discord."
+    },
+    {
+      "subject": "Earlier snapshot · Checkout verification",
+      "value": "Worker 1.1.5 passed 48 local tests, the offline guild command preview and a local Worker dry run. The signed picker replay produced the same private choices twice. Invalid selections stayed private and created no tickets. Production bindings, Discord registration and deployment remain separate checks."
+    },
+    {
+      "subject": "Earlier snapshot · Release identity",
+      "value": "1.1.5 / 1010500. Local release checks cover version metadata and prompt provenance."
+    },
+    {
+      "subject": "Earlier snapshot · Current release",
+      "value": "CTF Ticket Bot 1.1.5 uses Wrangler 4.173.1 for local development and packaging."
+    },
+    {
+      "subject": "Earlier snapshot · Local verification",
       "value": "The lockfile passes npm audit at the High threshold. The tests use synthetic Discord interactions."
     }
   ],
