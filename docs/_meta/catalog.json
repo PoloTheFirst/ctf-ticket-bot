@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "dd459d3ebcaf53dc55faf2f504bd320e0e52e6d371c4d97e2dc3f49d39baf2ec",
+  "fingerprint": "becb81227b008cc314d025096420612d9c4c1a9eb29f8c47f553aa46b16a15e4",
   "files": [
     {
       "version": "current-source",
@@ -600,6 +600,16 @@
       "kind": "guide",
       "frozen": false,
       "note": "Maintained documentation/tooling",
+      "path": "tools/docs/check_layout.py",
+      "sha256": "f0d198997ad50f0ba2c3e98e3832861ac3af47eddec8f0575515d611dcdf89d1",
+      "bytes": 2283
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
       "path": "tools/docs/documentation.py",
       "sha256": "e74fe9c7446c2d2f506716646e852c3bf30fd205bdebdfd1f27044b4ffcf746d",
       "bytes": 11699
@@ -611,8 +621,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "tools/docs/manage.py",
-      "sha256": "52953b811d033816d379e907c71108905ff0355aed392443d3ec89e87ba258a2",
-      "bytes": 12262
+      "sha256": "7d3ce976ad66914a870a2357ac983b1ad60c334a437912a47095b3a6d3626687",
+      "bytes": 12353
     },
     {
       "version": "current-source",

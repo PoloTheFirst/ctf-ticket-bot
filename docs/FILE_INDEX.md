@@ -65,6 +65,7 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/prompts/v1.1.6-dev.1/01-development-checkpoint.md](prompts/v1.1.6-dev.1/01-development-checkpoint.md) | current-source | reference | guide |
 | [docs/prompts/v1.1.6-dev.1/INDEX.md](prompts/v1.1.6-dev.1/INDEX.md) | current-source | reference | guide |
 | [tools/docs/COPYING](../tools/docs/COPYING) | current-source | governance | guide |
+| [tools/docs/check_layout.py](../tools/docs/check_layout.py) | current-source | governance | guide |
 | [tools/docs/documentation.py](../tools/docs/documentation.py) | current-source | governance | guide |
 | [tools/docs/manage.py](../tools/docs/manage.py) | current-source | governance | guide |
 | [tools/docs/new-document.py](../tools/docs/new-document.py) | current-source | governance | guide |
