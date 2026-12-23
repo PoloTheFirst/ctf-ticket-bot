@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.1.5](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5) · [Source 1.1.5](../README.md)
+[GitHub Latest · v1.1.5](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5) · [Source 1.1.6-dev.1](../README.md)
 
 ## v1.1.5
 
@@ -18,7 +18,9 @@ The ticket bot routes new and edited challenges to private review threads. Quest
 
 If an entry has changed since you opened the form, reopen the picker and select the current version.
 
-Source **1.1.5** · Build **1010500**
+Source **1.1.6-dev.1** · Build **1010501**
+
+Unreleased source changes are tracked separately from GitHub Latest. Use the tagged files above to reproduce v1.1.5.
 
 This release has no attached packages. Use the tagged files for a source checkout.
 
@@ -29,7 +31,11 @@ This release has no attached packages. Use the tagged files for a source checkou
 <details>
 <summary>Earlier reviews, test scope and outstanding work</summary>
 
-Reviewed 2026-12-12 (Asia/Hong_Kong).
+Reviewed 2026-12-24 (Asia/Hong_Kong).
+
+### Unreleased 1.1.6-dev.1
+
+Build 1010501 tracks development. See the [v1.1.5 archive](history/v1.1.5/CHANGELOG.md) for the published notes.
 
 ### Release identity
 
@@ -45,6 +51,6 @@ The lockfile passes npm audit at the High threshold. The tests use synthetic Dis
 
 ### Next steps
 
-1. Verify a production deployment separately if requested.
+1. Verify the current target before selecting a release.
 
 </details>

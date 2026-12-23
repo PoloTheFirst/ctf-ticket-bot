@@ -5,12 +5,14 @@
 <p align="center"><strong>Request a private challenge review or ask a public question in Discord.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.5-275866" alt="Version 1.1.5">
+  <img src="https://img.shields.io/badge/source-1.1.6--dev.1-275866" alt="Unreleased 1.1.6-dev.1">
   <img src="https://img.shields.io/badge/platform-Discord-396c64" alt="Platform Discord">
   <img src="https://img.shields.io/badge/runtime-Cloudflare_Workers-806530" alt="Runtime Cloudflare Workers">
 </p>
 
 <p align="center"><a href="https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5"><strong>Latest v1.1.5</strong></a> · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
+
+<p align="center"><sub>Unreleased source · 1.1.6-dev.1</sub></p>
 
 ## Features
 

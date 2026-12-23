@@ -1,43 +1,38 @@
-## v1.1.5 (2026-12-12)
+## v1.1.6-dev.1 (2026-12-24)
 
-# Check release records for CTF Ticket Bot
+# Keep installation links on the stable release
 
-The worker now checks its release evidence alongside its existing JavaScript tests.
+The guide identifies the published files separately from the unreleased 1.1.6-dev.1 source.
+
+Development notes
+-----------------
 
 ### Added
 
-- Added CI checks with Ruff, mypy and Taplo.
-- Adopted ESLint 10 with zero warnings and a tracked baseline of 2 existing findings.
-- Added regression tests for version codes, the active release and SHA-256 prompt verification.
+- A byte-for-byte copy of the v1.1.5 changelog is available under the release archive.
 
 ### Changed
 
-- Applied the same JavaScript rules to the bot and category data in CI.
-- Applied the shared project blueprint and updated the agent instructions for the lint and governance checks.
+- The version badge follows the working source. The download link stays on v1.1.5.
 
 ### Fixed
 
-- Upgraded the Wrangler development toolchain to 4.173.1 to resolve High advisories in its transitive dependencies. The Discord runtime dependency is unchanged.
-- Made missing prompt records and inconsistent release identifiers fail the local release checks.
+- The version registry and source now agree on the next patch and its build code.
 
 ### Removed
 
-- Archived the previous changelog at `docs/history/worker/v1.1.4/release/reports/previous-changelog.txt`.
+- The expired comparison window no longer needs a waiver for the old changelog.
 
 ### Tests
 
-- Run `npm ci`, `npm audit --audit-level=high`, `npm test` and `npx wrangler deploy --dry-run`.
-- Check Python with `ruff check`, `ruff format --check` and mypy. Validate TOML with `taplo fmt --check`.
-- Run `node --test eslint-rules.test.mjs eslint-ratchet.test.mjs` and `npm run lint`.
-- Run `python3 -m unittest discover -s tools -p test_release.py -v` and `python3 tools/docs/manage.py check`.
+- Check the generated catalog, exact release title and version boundaries.
 
 ### Verified
 
-- The updated lockfile passed the high-severity npm audit gate.
-- The archived notes preserve the previous changelog bytes. The release registry pairs 1.1.5 with 1010500.
+- GitHub still lists v1.1.5 as Latest. The archived notes match the tagged source.
 
 ### Known limitations
 
-- No Cloudflare deployment or live Discord interaction was performed.
+- The working build is unreleased. Refer to the stable release for supported downloads.
 
-**Version code/name: 1010500 / 1.1.5.**
+**Version code/name: 1010501 / 1.1.6-dev.1.**

@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.1.5](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5) · [Source 1.1.5](../README.md)
+[GitHub Latest · v1.1.5](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5) · [Source 1.1.6-dev.1](../README.md)
 
 Compare source versions, build codes and their supporting records.
 
@@ -16,4 +16,5 @@ Compare source versions, build codes and their supporting records.
 | 1.0.1 | 1000100 | False | Git tag v1.0.1 and preserved report docs/history/v1.0.1/release/reports/2026-11-28__v1.0.1__release__new-challenge-form__report__r01.md |
 | 1.0.0 | 1000000 | False | Git tag v1.0.0 and preserved report docs/history/v1.0.0/release/reports/2026-11-28__v1.0.0__release__ticket-bot__report__r01.md |
 | 1.1.4 | 1010400 | False | Configured release identity. |
-| 1.1.5 | 1010500 | True | Configured release identity. |
+| 1.1.5 | 1010500 | False | Configured release identity. |
+| 1.1.6-dev.1 | 1010501 | True | Unreleased development checkpoint. Distinguish the personal request form from the shared launcher and link the setup and troubleshooting guides. |
