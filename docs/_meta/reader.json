@@ -1,0 +1,42 @@
+{
+  "project": "Ehekatl CTF Ticket Bot",
+  "tag": "v1.1.5",
+  "title": "v1.1.5",
+  "repository": "https://github.com/PoloTheFirst/ctf-ticket-bot",
+  "commit": "2d501524646127caf9ee1d964402ca12b8f86e43",
+  "downloads": [],
+  "summary": "The ticket bot routes new and edited challenges to private review threads. Questions and bug reports go to the public forum.",
+  "steps": [
+    "Use `/ticket` or choose the shared launcher in Discord.",
+    "Pick a new challenge, an edit or a question. Review the destination before you submit.",
+    "Keep unpublished challenge material in private review threads."
+  ],
+  "recovery": "If an entry has changed since you opened the form, reopen the picker and select the current version.",
+  "guides": [
+    [
+      "Choose a category",
+      "Ticket operations",
+      "OPERATIONS.md"
+    ],
+    [
+      "Update a submission",
+      "Review flow",
+      "ARCHITECTURE.md"
+    ],
+    [
+      "Maintain the service",
+      "Deployment",
+      "guides/DEPLOYMENT.md"
+    ],
+    [
+      "Find the published files",
+      "Release guide",
+      "STATUS.md"
+    ],
+    [
+      "Review the working version",
+      "Changelog",
+      "../CHANGELOG.md"
+    ]
+  ]
+}

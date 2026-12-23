@@ -1,6 +1,78 @@
-# CTF ticket bot
+<p align="center"><img src="docs/ui/ctf-ticket-bot.png" width="92" height="92" alt="Ehekatl sealed clover ticket"></p>
 
-A Discord bot running on Cloudflare Workers. Use `/ticket` to open a form, or have a server manager post a shared launcher with `/ticket-panel`.
+<h1 align="center">Ehekatl CTF Ticket Bot</h1>
+
+<p align="center"><strong>Request a private challenge review or ask a public question in Discord.</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.1.5-275866" alt="Version 1.1.5">
+  <img src="https://img.shields.io/badge/platform-Discord-396c64" alt="Platform Discord">
+  <img src="https://img.shields.io/badge/runtime-Cloudflare_Workers-806530" alt="Runtime Cloudflare Workers">
+</p>
+
+<p align="center"><a href="https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5"><strong>Latest v1.1.5</strong></a> · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
+
+## Features
+
+<table>
+
+<tr>
+<td width="50%" valign="middle">
+
+### Choose a category
+
+For a new challenge, pick the category on the private menu before completing the form.
+
+[Ticket operations →](docs/OPERATIONS.md)
+
+</td>
+<td width="50%" align="center" valign="middle">
+
+**New challenge**
+
+Category → Form → Private review
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="middle">
+
+### Update a submission
+
+Select a published title from the list. The bot checks the selection again on submission.
+
+[Review flow →](docs/ARCHITECTURE.md)
+
+</td>
+<td width="50%" align="center" valign="middle">
+
+**Existing challenge**
+
+Title and category → Edit → Reviewer
+
+</td>
+</tr>
+</table>
+
+## Quick start
+
+1. Use `/ticket` or choose the shared launcher in Discord.
+2. Pick a new challenge, an edit or a question. Review the destination before you submit.
+3. Keep unpublished challenge material in private review threads.
+
+If an entry has changed since you opened the form, reopen the picker and select the current version.
+
+## Documentation
+
+[Deployment](docs/guides/DEPLOYMENT.md) · [Documentation](docs/README.md) · [Release guide](docs/STATUS.md) · [Release notes](CHANGELOG.md)
+
+## Reference
+
+<details>
+<summary>Ticket options</summary>
+
+### Ticket options
 
 Choose **Modify Existing Challenge** to see a private dropdown populated from the Ehekatl CTF website. It lists currently published entries by title and category, 25 per page. The Worker rechecks the selected challenge when the form is submitted.
 
@@ -10,11 +82,21 @@ New and edited challenges open in private Discord threads. The Worker adds the p
 
 Claim, Request Changes, Approve, and Close & Archive require the role identified by `REVIEWER_ROLE_ID`. The Worker checks membership again when a reviewer submits feedback.
 
-## Quick Commands
+</details>
+
+<details>
+<summary>Quick Commands</summary>
+
+### Quick Commands
 
 Use Node.js 22.19 or later for Wrangler 4. Run `npm ci` and `npm test`. The tests use signed synthetic Discord interactions and mock outgoing Discord requests. They run without account credentials.
 
-## Configuration
+</details>
+
+<details>
+<summary>Configuration</summary>
+
+### Configuration
 
 1. Create a Discord application and install its bot in your guild with the `applications.commands` and `bot` scopes. Give it permission to view the relevant channels, create threads, send messages in threads, embed links, and manage threads.
 2. Set the ticket guild ID, challenge text channel, platform forum, reviewer role, and FAQ URL in `wrangler.toml`.
@@ -27,10 +109,17 @@ Configure the Worker secret `TICKET_CATALOG_TOKEN` with the credential for the w
 
 The Worker sends ticket data only to Discord. Submitted URLs are checked as text. GitHub is used for source hosting only.
 
-## Maintenance
+</details>
+
+<details>
+<summary>Maintenance</summary>
+
+### Maintenance
 
 [Project status](docs/STATUS.md) · [Release notes](CHANGELOG.md) · [Release workflow](docs/maintainers/RELEASING.md) · [Authoring and templates](docs/maintainers/AUTHORING.md)
 
 [Operating procedures](docs/OPERATIONS.md) · [Release checks](docs/maintainers/WORKFLOW.md) · [Current status](docs/STATUS.md)
 
 [Project license](LICENSE) · MIT. Governance tools carry separate [license terms](tools/docs/COPYING).
+
+</details>

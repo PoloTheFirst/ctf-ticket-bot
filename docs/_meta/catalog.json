@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "47c110831eab0b20465fa8773db673828aaab2ac4e5e83ee338b7f7d03532b66",
+  "fingerprint": "dc9facd3a61b2c08d0e8497b81a627cc812155529eba3fe1f7718f2114cfdff3",
   "files": [
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "f09d199e855eccad3cd5c06c0686cbd4b5d202c1bd1bf68f1a5e38559d1164cd",
-      "bytes": 3800
+      "sha256": "b629673619ade052edf9d4cbc6380650aabba8fafb451c04de2a8bf4f0cbf8d8",
+      "bytes": 5879
     },
     {
       "version": "current-source",
@@ -110,8 +110,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/ARCHITECTURE.md",
       "originalPath": "docs/ARCHITECTURE.md",
-      "sha256": "39f2d814e71836f6d4f587ea70350a15363fdb5ae5379dbe654da001ca08d66d",
-      "bytes": 509
+      "sha256": "ec154fce981a59020d1f57734bafa35aea5410c737f892d2293e0487c441ab62",
+      "bytes": 695
     },
     {
       "version": "current-source",
@@ -132,8 +132,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/OPERATIONS.md",
       "originalPath": "docs/OPERATIONS.md",
-      "sha256": "b3c3b02fc6ad74a8415384ee68e55fa3bef8925503d8e8a07c9b1d71cc756a19",
-      "bytes": 538
+      "sha256": "178578d99d6128de0a0e8f3fd65d877b7ca9e3154d398bc27d11d0438cb8ccf2",
+      "bytes": 724
     },
     {
       "version": "current-source",
@@ -144,6 +144,16 @@
       "path": "docs/_meta/inventory.json",
       "sha256": "1346fe89d7bc89c7c3b5bc578f3993b780fe1c45365e123987b11799e58ba594",
       "bytes": 9413
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/_meta/reader.json",
+      "sha256": "a29ef637e8f2c87b8449c505ca00bf75e60ef4f8815cd3f4fe38fb3cd8c57aeb",
+      "bytes": 1192
     },
     {
       "version": "current-source",
@@ -184,8 +194,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/guides/DEPLOYMENT.md",
       "originalPath": "docs/guides/DEPLOYMENT.md",
-      "sha256": "558d2be9a5b0c27b64ba93e1d2cbd4d454e71c89d2e9c2e174ff896a6766d6fa",
-      "bytes": 7788
+      "sha256": "f75637c3182f05bf98fd8fbc393c3006f1e74daa4cb0c86995e86230308c8eca",
+      "bytes": 7986
     },
     {
       "version": "legacy",
@@ -570,8 +580,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "tools/docs/manage.py",
-      "sha256": "190e12f1ae3f26c705b4d0ddcb6e73adb2941befed46d6fad1185a94a000ddd4",
-      "bytes": 12201
+      "sha256": "52953b811d033816d379e907c71108905ff0355aed392443d3ec89e87ba258a2",
+      "bytes": 12262
     },
     {
       "version": "current-source",
@@ -582,6 +592,26 @@
       "path": "tools/docs/new-document.py",
       "sha256": "9f6294ab0bb3aed6a077513a877ef7ea56b62229e5fd8c03364aa140513b0536",
       "bytes": 4003
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/reader.py",
+      "sha256": "efa45a4996dbee4bb30b2c9349a6941cf52e7f24cfdc0a3bb8bcdbe8a3f720c5",
+      "bytes": 6311
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/release_title.py",
+      "sha256": "ce382b79d44f9b6d4b024644e631fe5b5ae40233e3f0df8508fc2d1cf7f59ba6",
+      "bytes": 2012
     },
     {
       "version": "current-source",

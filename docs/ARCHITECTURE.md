@@ -1,5 +1,7 @@
 # CTF Ticket Bot architecture
 
+<p align="center"><a href="../README.md">Ehekatl CTF Ticket Bot</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
+
 ## System Overview
 
 The Worker accepts signed Discord interactions, reads challenge metadata through its configured website service binding and sends ticket updates to Discord. The request handler and category picker live in `src/index.js` and `src/category-picker.js`.
