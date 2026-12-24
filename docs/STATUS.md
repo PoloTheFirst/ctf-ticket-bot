@@ -8,7 +8,7 @@
 
 The guide distinguishes private review threads from public support and explains which commands to use at each step.
 
-[Release notes and downloads](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Tagged files](https://github.com/PoloTheFirst/ctf-ticket-bot/tree/v1.1.6) · [History](https://github.com/PoloTheFirst/ctf-ticket-bot/commits/v1.1.6/)
+[Release notes and downloads](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Tagged files](https://github.com/PoloTheFirst/ctf-ticket-bot/tree/v1.1.6) · [History](https://github.com/PoloTheFirst/ctf-ticket-bot/commits/cf681e6d2fdb5934d0d57067538286e81f3fc56d/)
 
 ## Getting started
 

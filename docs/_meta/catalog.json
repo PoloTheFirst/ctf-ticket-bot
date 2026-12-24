@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "76d51d466010fa7add52d47f27ad31b056c9630262fc07285248b2307db139bd",
+  "fingerprint": "87909f84326baba43fd8402fd2292de92ef8142ab64706a45817291c457f4dbd",
   "files": [
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "454c82992e2bc3aa7fdc8fff36ca4c67b839f16f9413c2fc9e2563dd68842b6b",
-      "bytes": 5911
+      "sha256": "2a6d05ef6802c8b5fbd7e2e2b16b4591d38756b41d9dff1ae299139ad5273fe9",
+      "bytes": 6584
     },
     {
       "version": "current-source",
@@ -121,7 +121,7 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/ATELIER_STATUS.md",
       "originalPath": "docs/ATELIER_STATUS.md",
-      "sha256": "bb9e7283bfc69c754b4db0bce3b77e261cd6c7d8562f051d820f17232b378024",
+      "sha256": "111c6f3e67d28327af8fe0c3b6906c5eb0c5d069d669c49ab482be41fc1ace5a",
       "bytes": 131
     },
     {
@@ -152,8 +152,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/reader.json",
-      "sha256": "b461b3cdc99d228b392ef45ba194f06b2034a4b264dba905b5a434b2118dbdff",
-      "bytes": 1149
+      "sha256": "10409395b497ef8803b539e3a9d5cd4166d1c7d66773e75e8658d186ec737d6c",
+      "bytes": 1183
     },
     {
       "version": "current-source",
@@ -422,8 +422,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/README.md",
-      "sha256": "3826624f733f3c2c6e4a3f6dbcf67b69232a6d105e955035cc387464b584f0ef",
-      "bytes": 951
+      "sha256": "836dd7bd5a5c5068d038620b2fc22f13084fc0fba3d429d9604322b50d11614e",
+      "bytes": 938
     },
     {
       "version": "current-source",

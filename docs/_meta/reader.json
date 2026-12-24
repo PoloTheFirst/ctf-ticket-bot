@@ -3,7 +3,7 @@
   "tag": "v1.1.6",
   "title": "v1.1.6",
   "repository": "https://github.com/PoloTheFirst/ctf-ticket-bot",
-  "commit": "v1.1.6",
+  "commit": "cf681e6d2fdb5934d0d57067538286e81f3fc56d",
   "downloads": [],
   "summary": "The guide distinguishes private review threads from public support and explains which commands to use at each step.",
   "steps": [

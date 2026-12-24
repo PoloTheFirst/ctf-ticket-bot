@@ -5,9 +5,9 @@
 <p align="center"><strong>Request a private challenge review or ask a public question in Discord.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/source-1.1.7--dev.1-275866" alt="Source 1.1.7-dev.1">
-  <img src="https://img.shields.io/badge/platform-Discord-396c64" alt="Platform Discord">
-  <img src="https://img.shields.io/badge/runtime-Cloudflare_Workers-806530" alt="Runtime Cloudflare Workers">
+  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/version.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/version.svg"><img src="https://img.shields.io/badge/source-1.1.7--dev.1-563545?style=flat&amp;labelColor=80435c" alt="Source 1.1.7-dev.1"></picture></a>
+  <a href="#features"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/feature.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/feature.svg"><img src="https://img.shields.io/badge/Cloudflare_Workers-fcdde6?style=flat&amp;labelColor=80435c" alt="Cloudflare Workers"></picture></a>
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/platform.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/platform.svg"><img src="https://img.shields.io/badge/Discord-fff1dc?style=flat&amp;labelColor=80435c" alt="Discord"></picture></a>
 </p>
 
 <p align="center">Unreleased source · <a href="https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6"><strong>Latest v1.1.6</strong></a> · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
@@ -65,7 +65,7 @@ If an entry has changed since you opened the form, reopen the picker and select 
 
 ## Documentation
 
-[Deployment](docs/guides/DEPLOYMENT.md) · [Documentation](docs/README.md) · [Release guide](docs/STATUS.md) · [Release notes](CHANGELOG.md)
+[Deployment](docs/guides/DEPLOYMENT.md) · [Documentation](docs/README.md) · [Release guide](docs/STATUS.md) · [Working notes](CHANGELOG.md)
 
 ## Reference
 
@@ -116,7 +116,7 @@ The Worker sends ticket data only to Discord. Submitted URLs are checked as text
 
 ### Maintenance
 
-[Project status](docs/STATUS.md) · [Release notes](CHANGELOG.md) · [Release workflow](docs/maintainers/RELEASING.md) · [Authoring and templates](docs/maintainers/AUTHORING.md)
+[Project status](docs/STATUS.md) · [Working notes](CHANGELOG.md) · [Release workflow](docs/maintainers/RELEASING.md) · [Authoring and templates](docs/maintainers/AUTHORING.md)
 
 [Operating procedures](docs/OPERATIONS.md) · [Release checks](docs/maintainers/WORKFLOW.md) · [Current status](docs/STATUS.md)
 
