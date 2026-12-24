@@ -1,4 +1,8 @@
-# Document templates
+<p align="center"><img src="../ui/ctf-ticket-bot.png" width="44" height="44" alt="Ehekatl sealed clover ticket"></p>
+
+<h1 align="center">Document templates</h1>
+
+<p align="center"><a href="../../README.md">Ehekatl CTF Ticket Bot</a> · <a href="../README.md">Guides</a> · <a href="README.md">Maintainers</a> · <a href="../STATUS.md">Release guide</a></p>
 
 Choose the record kind that fits its reader.
 

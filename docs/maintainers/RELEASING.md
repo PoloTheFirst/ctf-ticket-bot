@@ -1,4 +1,8 @@
-# Release workflow
+<p align="center"><img src="../ui/ctf-ticket-bot.png" width="44" height="44" alt="Ehekatl sealed clover ticket"></p>
+
+<h1 align="center">Release workflow</h1>
+
+<p align="center"><a href="../../README.md">Ehekatl CTF Ticket Bot</a> · <a href="../README.md">Guides</a> · <a href="README.md">Maintainers</a> · <a href="../STATUS.md">Release guide</a></p>
 
 1. Confirm the owner-selected target against the [version registry](../_meta/versions.json), package.json, package-lock.json and existing remote tags. Use the full suffix for a published development milestone. Release candidates are internal. A documentation revision keeps its parent version.
 2. Run `npm ci`, `npm test` and `npx wrangler deploy --dry-run`. Verify each changed interaction in Discord using synthetic data. Record the environment, Worker version and any configuration or untested path in the release report.
