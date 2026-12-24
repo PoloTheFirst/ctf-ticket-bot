@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
-[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.6](../README.md)
+[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.7-dev.1](../README.md)
 
 Find a document by path. The [catalog](_meta/catalog.json) records its exact size and SHA-256.
 
@@ -35,6 +35,7 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/history/v1.1.2/release/reports/2026-11-28__v1.1.2__release__website-retry__report__r01.md](history/v1.1.2/release/reports/2026-11-28__v1.1.2__release__website-retry__report__r01.md) | legacy | legacy | record |
 | [docs/history/v1.1.3/release/reports/2026-11-28__v1.1.3__release__category-carryover__report__r01.md](history/v1.1.3/release/reports/2026-11-28__v1.1.3__release__category-carryover__report__r01.md) | legacy | legacy | record |
 | [docs/history/v1.1.5/CHANGELOG.md](history/v1.1.5/CHANGELOG.md) | 1.1.5 | release | record |
+| [docs/history/v1.1.6/CHANGELOG.md](history/v1.1.6/CHANGELOG.md) | 1.1.6 | release | report |
 | [docs/history/worker/v1.1.3/documentation/guides/authoring.md](history/worker/v1.1.3/documentation/guides/authoring.md) | 1.1.3 | release | record |
 | [docs/history/worker/v1.1.3/documentation/guides/guide-template.md](history/worker/v1.1.3/documentation/guides/guide-template.md) | 1.1.3 | release | record |
 | [docs/history/worker/v1.1.3/documentation/guides/handoff-template.md](history/worker/v1.1.3/documentation/guides/handoff-template.md) | 1.1.3 | release | record |
@@ -66,6 +67,8 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/prompts/v1.1.6-dev.1/INDEX.md](prompts/v1.1.6-dev.1/INDEX.md) | current-source | reference | guide |
 | [docs/prompts/v1.1.6/01-release.md](prompts/v1.1.6/01-release.md) | current-source | reference | guide |
 | [docs/prompts/v1.1.6/INDEX.md](prompts/v1.1.6/INDEX.md) | current-source | reference | guide |
+| [docs/prompts/v1.1.7-dev.1/01-documentation-audit.md](prompts/v1.1.7-dev.1/01-documentation-audit.md) | current-source | reference | guide |
+| [docs/prompts/v1.1.7-dev.1/INDEX.md](prompts/v1.1.7-dev.1/INDEX.md) | current-source | reference | guide |
 | [tools/docs/COPYING](../tools/docs/COPYING) | current-source | governance | guide |
 | [tools/docs/check_layout.py](../tools/docs/check_layout.py) | current-source | governance | guide |
 | [tools/docs/documentation.py](../tools/docs/documentation.py) | current-source | governance | guide |

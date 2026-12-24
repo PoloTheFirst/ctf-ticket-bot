@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.6](../README.md)
+[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.7-dev.1](../README.md)
 
 ## Start here
 
@@ -73,6 +73,8 @@
 - [docs/prompts/v1.1.6-dev.1/INDEX.md](prompts/v1.1.6-dev.1/INDEX.md)
 - [docs/prompts/v1.1.6/01-release.md](prompts/v1.1.6/01-release.md)
 - [docs/prompts/v1.1.6/INDEX.md](prompts/v1.1.6/INDEX.md)
+- [docs/prompts/v1.1.7-dev.1/01-documentation-audit.md](prompts/v1.1.7-dev.1/01-documentation-audit.md)
+- [docs/prompts/v1.1.7-dev.1/INDEX.md](prompts/v1.1.7-dev.1/INDEX.md)
 
 </details>
 

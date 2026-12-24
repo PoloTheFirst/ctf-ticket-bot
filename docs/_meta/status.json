@@ -3,6 +3,10 @@
   "timeZone": "Asia/Hong_Kong",
   "facts": [
     {
+      "subject": "Unreleased 1.1.7-dev.1",
+      "value": "Build 1010601. The release archive identifies each request by version, build and date. [Published v1.1.6](history/v1.1.6/CHANGELOG.md)."
+    },
+    {
       "subject": "Release source",
       "value": "v1.1.6 · Build 1010600. The guide distinguishes private review threads from public support and explains which commands to use at each step."
     },

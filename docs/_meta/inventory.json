@@ -222,6 +222,16 @@
       "sha256": "f8f35ae6b520fdc017992308322847b987b9bdca4caf6f9d647008608b33e838",
       "bytes": 1709,
       "note": "Verbatim changelog preserved when preparing the next development patch."
+    },
+    {
+      "path": "docs/history/v1.1.6/CHANGELOG.md",
+      "originalPath": "CHANGELOG.md",
+      "version": "1.1.6",
+      "category": "release",
+      "kind": "report",
+      "frozen": true,
+      "sha256": "80e519d18bc3a3ddfabb1f7d27317730f60c5a287cba959eb54151a98f7d5fb4",
+      "note": "Original published changelog, preserved byte for byte."
     }
   ],
   "pinnedRootMarkdown": [],

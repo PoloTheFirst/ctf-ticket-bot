@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.6](../README.md)
+[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.7-dev.1](../README.md)
 
 ## v1.1.6
 
@@ -18,7 +18,9 @@ The guide distinguishes private review threads from public support and explains 
 
 If an entry has changed since you opened the form, reopen the picker and select the current version.
 
-Source **1.1.6** · Build **1010600**
+Source **1.1.7-dev.1** · Build **1010601**
+
+Unreleased source changes are tracked separately from GitHub Latest. Use the tagged files above to reproduce v1.1.6.
 
 This release has no attached packages. Use the tagged files for a source checkout.
 
@@ -30,6 +32,10 @@ This release has no attached packages. Use the tagged files for a source checkou
 <summary>Earlier reviews, test scope and outstanding work</summary>
 
 Reviewed 2026-12-24 (Asia/Hong_Kong).
+
+### Unreleased 1.1.7-dev.1
+
+Build 1010601. The release archive identifies each request by version, build and date. [Published v1.1.6](history/v1.1.6/CHANGELOG.md).
 
 ### Release source
 

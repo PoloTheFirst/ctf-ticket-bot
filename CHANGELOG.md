@@ -1,38 +1,38 @@
-## v1.1.6 (2026-12-24)
+## v1.1.7-dev.1 (2026-12-24)
 
-# Follow a ticket from submission to review
+# Find the ticket bot release requests
 
-The guide distinguishes private review threads from public support and explains which commands to use at each step.
+Unreleased development build. The release archive identifies each request by version, build and date.
 
 Release details
 ---------------
 
 ### Added
 
-- The documentation directory links to setup, support and recovery.
+- [Original v1.1.6 release notes](docs/history/v1.1.6/CHANGELOG.md) are available in the history directory.
 
 ### Changed
 
-- The version map separates releases from development snapshots.
+- The archive indexes show versions and build codes together.
 
 ### Fixed
 
-- The release guide and current source now point to the same version.
+- The release archive identifies each request by version, build and date.
 
 ### Removed
 
-- No user data or supported commands were removed.
+- No application features were removed.
 
 ### Tests
 
-- Run the Worker fixtures, including private routing and error responses.
+- Check archive membership, status, build codes and the original file digests.
 
 ### Verified
 
-- The version registry, source manifests and build code identify v1.1.6.
+- The v1.1.6 changelog matches the tagged file byte for byte.
 
 ### Known limitations
 
-- Deployment is a separate operation. This release does not change production credentials or stored data.
+- This source is unreleased. The installation guide still covers v1.1.6.
 
-**Version code/name: 1010600 / 1.1.6.**
+**Version code/name: 1010601 / 1.1.7-dev.1.**
