@@ -1,4 +1,8 @@
-# Codex Execution & Deployment Runbook: CTF Ticket Discord Bot
+<p align="center"><img src="../ui/ctf-ticket-bot.png" width="44" height="44" alt="Ehekatl sealed clover ticket"></p>
+
+<h1 align="center">Codex Execution &amp; Deployment Runbook: CTF Ticket Discord Bot</h1>
+
+<p align="center"><a href="../../README.md">Ehekatl CTF Ticket Bot</a> · <a href="../README.md">Guides</a> · <a href="../STATUS.md">Release guide</a> · <a href="../VERSIONS.md">Versions</a></p>
 
 This runbook governs the end-to-end execution and deployment of the **$0/month** serverless CTF ticket bot (`ctf-ticket-bot/`) on **Cloudflare Workers**. Challenge submissions are checked inside the Worker and the results appear in their private Discord threads.
 

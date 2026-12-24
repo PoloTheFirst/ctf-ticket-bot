@@ -1,4 +1,8 @@
-# CTF Ticket Bot architecture
+<p align="center"><img src="ui/ctf-ticket-bot.png" width="44" height="44" alt="Ehekatl sealed clover ticket"></p>
+
+<h1 align="center">CTF Ticket Bot architecture</h1>
+
+<p align="center"><a href="../README.md">Ehekatl CTF Ticket Bot</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
 ## System Overview
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="32" viewBox="0 0 98 32" role="img" aria-label="Discord">
+  <title>Discord</title>
+  <rect x=".5" y=".5" width="97" height="31" rx="15.5" fill="#FFF1DC" stroke="#E9C89E"/>
+  <g fill="none" stroke="#80435C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9h12q2 0 2 2v8q0 2-2 2h-6l-5 3v-3h-1q-2 0-2-2v-8q0-2 2-2Z"/><path d="M16 15h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.4"/></g>
+  <text x="36" y="20.5" fill="#563545" font-family="Outfit, Arial, sans-serif" font-size="12.5" font-weight="600">Discord</text>
+</svg>

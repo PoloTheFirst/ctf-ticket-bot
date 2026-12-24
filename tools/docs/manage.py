@@ -111,7 +111,8 @@ def files():
             d
             for d in dirs
             if d not in SKIP
-            and (base / d).relative_to(ROOT).as_posix() != TEMPLATES
+            and (base / d).relative_to(ROOT).as_posix()
+            not in {TEMPLATES, "docs/prompts/local", "docs/prompts/_local"}
             and not (base / d).is_symlink()
         )
         for name in sorted(names):
@@ -299,13 +300,19 @@ def render(inventory, versions, status, entries, broken):
 def refresh(check=False):
     inventory, versions, status, entries, errors, broken = collect()
     if not errors:
-        outputs = render(inventory, versions, status, entries, broken)
+        from reader import render_pages
+
+        outputs = render_pages(render(inventory, versions, status, entries, broken), ROOT)
         for rel, content in outputs.items():
             if check:
                 if not safe(rel).is_file() or safe(rel).read_bytes() != content.encode():
                     errors.append("Stale index: " + rel)
             else:
                 write(rel, content)
+    if check and not errors:
+        from check_layout import verify
+
+        verify(ROOT)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

@@ -13,4 +13,16 @@ The archived excerpts cover the shared maintenance scope. Their exact digests ar
 
 | # | File | Version | Code | Kind | Status | Date | Summary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `v1.1.6-dev.1/01-development-checkpoint.md` | 1.1.6-dev.1 | 1010501 | fix | completed | 2026-12-23 | Development version intake |
+| 3 | `v1.1.6-dev.1/01-development-checkpoint.md` | 1.1.6-dev.1 | 1010501 | fix | completed | 2026-12-23 | Development version intake |
+
+## Release request for 1.1.6
+
+| # | File | Version | Code | Kind | Status | Date | Summary |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 | `v1.1.6/01-release.md` | 1.1.6 | 1010600 | prompt | completed | 2026-12-24 | Release · Release request excerpt · `e052c5121c2e69bf0123c25db332d120d2ef225896eacda975dc9489c75cacaf` |
+
+## v1.1.7-dev.1
+
+| # | File | Version | Code | Kind | Status | Date | Summary |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `v1.1.7-dev.1/01-documentation-audit.md` | 1.1.7-dev.1 | 1010601 | fix | completed | 2026-12-24 | Documentation audit request excerpt · `03ee7469618930ef86f9a8d64e985e7abd856e025daeaa200f71ef59d7f80e55` |

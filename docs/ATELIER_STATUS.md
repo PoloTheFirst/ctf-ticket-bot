@@ -1,1 +1,1 @@
-Worker 1.1.5 passed 48 local tests, the offline guild command preview and a local Worker dry run. The signed picker replay produced the same private choices twice. Invalid selections stayed private and created no tickets. Production bindings, Discord registration and deployment remain separate checks.
+Ehekatl CTF Ticket Bot · Source 1.1.7-dev.1 (unreleased) · GitHub Latest v1.1.6 · See docs/STATUS.md for checks and next steps.

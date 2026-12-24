@@ -3,8 +3,12 @@
 import hashlib
 import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from tools.docs import manage
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -54,6 +58,14 @@ class ReleaseTests(unittest.TestCase):
         notes = (ROOT / "CHANGELOG.md").read_text().strip()
         self.assertTrue(notes.startswith(f"## v{version} ("))
         self.assertTrue(notes.endswith(f"**Version code/name: {code} / {version}.**"))
+
+    def test_private_prompt_sources_stay_out_of_public_indexes(self):
+        with tempfile.TemporaryDirectory() as path, patch.object(manage, "ROOT", Path(path)):
+            prompts = Path(path) / "docs/prompts"
+            for folder in ("local", "_local", "v1.1.7"):
+                (prompts / folder).mkdir(parents=True)
+                (prompts / folder / "INDEX.md").write_text("Example")
+            self.assertEqual([name for name, _ in manage.files()], ["docs/prompts/v1.1.7/INDEX.md"])
 
     def test_current_prompt_bytes(self):
         version = (ROOT / "version.txt").read_text().strip()

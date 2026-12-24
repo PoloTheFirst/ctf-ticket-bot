@@ -1,37 +1,22 @@
 {
-  "reviewedOn": "2026-12-23",
+  "reviewedOn": "2026-12-24",
   "timeZone": "Asia/Hong_Kong",
   "facts": [
     {
-      "subject": "Working version",
-      "value": "Unreleased development build 1.1.6-dev.1 (code 1010501)."
+      "subject": "Unreleased 1.1.7-dev.1",
+      "value": "Build 1010601. The private picker rejects stale or ambiguous catalogs. Maintainers can preview guild command replacement offline. [Published v1.1.6](history/v1.1.6/CHANGELOG.md)."
     },
     {
-      "subject": "Published version",
-      "value": "GitHub Latest remains [v1.1.5](history/v1.1.5/CHANGELOG.md)."
+      "subject": "Release source",
+      "value": "v1.1.6 · Build 1010600. The guide distinguishes private review threads from public support and explains which commands to use at each step."
     },
     {
       "subject": "Local verification",
-      "value": "All 49 Worker tests passed with local fixtures. The guild command preview and package dry run completed without contacting Discord."
-    },
-    {
-      "subject": "Earlier snapshot · Checkout verification",
-      "value": "Worker 1.1.5 passed 48 local tests, the offline guild command preview and a local Worker dry run. The signed picker replay produced the same private choices twice. Invalid selections stayed private and created no tickets. Production bindings, Discord registration and deployment remain separate checks."
-    },
-    {
-      "subject": "Earlier snapshot · Release identity",
-      "value": "1.1.5 / 1010500. Local release checks cover version metadata and prompt provenance."
-    },
-    {
-      "subject": "Earlier snapshot · Current release",
-      "value": "CTF Ticket Bot 1.1.5 uses Wrangler 4.173.1 for local development and packaging."
-    },
-    {
-      "subject": "Earlier snapshot · Local verification",
-      "value": "The lockfile passes npm audit at the High threshold. The tests use synthetic Discord interactions."
+      "value": "The Worker tests use signed synthetic interactions and a mock website binding. Command preview runs offline. Neither check changes a live Discord guild."
     }
   ],
   "nextSteps": [
-    "Verify a production deployment separately if requested."
+    "Inspect the offline command preview before registering commands in a guild.",
+    "Before the next release, verify the tagged source, release title, notes and download list against GitHub."
   ]
 }

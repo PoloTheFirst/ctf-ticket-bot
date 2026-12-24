@@ -2,3 +2,5 @@
 v1.1.5/01-governance-sync-prompt.md e68baedc7078670d3673d5bef0496b6fb0f31427710a744d0a1227502c256852
 v1.1.5/02-polyglot-governance-prompt.md 082319098f3cf64645cbc1a68ad19796acc313757a80c81d5efe41f104dfd2b7
 v1.1.6-dev.1/01-development-checkpoint.md 7d1b31e00d566f0a5c3ab0e54e6b4e32df251df28375b515d9a7388152b8cc39
+v1.1.6/01-release.md e052c5121c2e69bf0123c25db332d120d2ef225896eacda975dc9489c75cacaf
+v1.1.7-dev.1/01-documentation-audit.md 03ee7469618930ef86f9a8d64e985e7abd856e025daeaa200f71ef59d7f80e55

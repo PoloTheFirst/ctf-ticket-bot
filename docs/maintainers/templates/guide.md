@@ -1,5 +1,9 @@
 # {{TITLE}}
 
+<p align="center"><strong>Guide</strong></p>
+
+<p align="center"><a href="https://github.com/PoloTheFirst/ctf-ticket-bot/blob/main/README.md">Ehekatl CTF Ticket Bot</a> · <a href="https://github.com/PoloTheFirst/ctf-ticket-bot/blob/main/docs/README.md">Guides</a> · <a href="https://github.com/PoloTheFirst/ctf-ticket-bot/blob/main/docs/maintainers/AUTHORING.md">Authoring</a> · <a href="https://github.com/PoloTheFirst/ctf-ticket-bot/blob/main/docs/maintainers/TEMPLATES.md">Templates</a></p>
+
 ## Archive context
 
 Project documentation. Read root README.md and AGENTS.md, docs/maintainers/AUTHORING.md, docs/STATUS.md and docs/_meta/versions.json. A historical guide does not establish current server/account state or authorize deployment.

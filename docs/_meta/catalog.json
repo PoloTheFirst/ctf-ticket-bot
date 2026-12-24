@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "00bffdc514729a870159cc87220b8ccf8b4fdbe2e9198b2489988dce29172349",
+  "fingerprint": "bec0bc643ee54568b931cf43f6354b1ba5ee0ea9aa9239fa0ce40defc5ff3c08",
   "files": [
     {
       "version": "current-source",
@@ -79,8 +79,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "CHANGELOG.md",
-      "sha256": "6063586c0329068bd5baa318ec2a248a731b56a40e39328dcd4079f457126669",
-      "bytes": 974
+      "sha256": "8d4bdf797fbf9423b40d973f7a07442f3faa223a011875b87582a38d5d46f56a",
+      "bytes": 1683
     },
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "f960bb45a4872c1b09bc6e8f1183f5698386cfd0be1678cbfe0405e05614f0b6",
-      "bytes": 6366
+      "sha256": "9d4348da13c0aac4faefd014211ef74c6be9fa4f71cd203fe58b63639c01b500",
+      "bytes": 6873
     },
     {
       "version": "current-source",
@@ -110,8 +110,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/ARCHITECTURE.md",
       "originalPath": "docs/ARCHITECTURE.md",
-      "sha256": "8b7c7a0125f92cc0f3811dc21b1ada64e3e4118fa100533bbca957bfb0adb6d0",
-      "bytes": 2546
+      "sha256": "1e0ed06dd7b026bfe94173b0fea9cc766abd5f6a7f9e4fae52a465e0c44fd4f9",
+      "bytes": 2869
     },
     {
       "version": "current-source",
@@ -121,8 +121,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/ATELIER_STATUS.md",
       "originalPath": "docs/ATELIER_STATUS.md",
-      "sha256": "21da0141743467beb049f1fc8278a996e06def9a67c80c72c6b0c589756a03da",
-      "bytes": 303
+      "sha256": "111c6f3e67d28327af8fe0c3b6906c5eb0c5d069d669c49ab482be41fc1ace5a",
+      "bytes": 131
     },
     {
       "version": "current-source",
@@ -132,8 +132,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/OPERATIONS.md",
       "originalPath": "docs/OPERATIONS.md",
-      "sha256": "b3c3b02fc6ad74a8415384ee68e55fa3bef8925503d8e8a07c9b1d71cc756a19",
-      "bytes": 538
+      "sha256": "3927ecc042a2d650364799a43bb56b82f868ee8c4d2b3bcb6e995a6e3fbd8e5e",
+      "bytes": 861
     },
     {
       "version": "current-source",
@@ -142,8 +142,18 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/inventory.json",
-      "sha256": "98cdc3a9031527203d71f80b72525a5e7b82c9765086c6e823567a305c302dd2",
-      "bytes": 9828
+      "sha256": "f0dc0634606a8eca4d909d6fe9ecff49770bbddafdc7575ee62441b3218ad46d",
+      "bytes": 10185
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/_meta/reader.json",
+      "sha256": "10409395b497ef8803b539e3a9d5cd4166d1c7d66773e75e8658d186ec737d6c",
+      "bytes": 1183
     },
     {
       "version": "current-source",
@@ -152,8 +162,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/status.json",
-      "sha256": "bae5740c59a76bab4c93d6c2d354bb7a44bff23fc1de71d88e66ff58c79aa0aa",
-      "bytes": 1539
+      "sha256": "f5664b41bf99adec9f0b732718e3a27747c0d8b3a9cf3ea61c0d8b89a72f0d65",
+      "bytes": 979
     },
     {
       "version": "current-source",
@@ -162,8 +172,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/versions.json",
-      "sha256": "8fd997f733ad8e53d186f584a0ebd728a46ab4592591b1725cbe1b71e865e3c9",
-      "bytes": 3959
+      "sha256": "1cc5706caf2481837540b0666882ade6850f810558aac30a6c7b91bdae8bd500",
+      "bytes": 5244
     },
     {
       "version": "current-source",
@@ -173,8 +183,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/adr/0001-record-architecture-decisions.md",
       "originalPath": "docs/adr/0001-record-architecture-decisions.md",
-      "sha256": "398626f1eccf4046331b6bbbc26d6cd6bb5b5386adcb2a598cb3b627c05777fd",
-      "bytes": 477
+      "sha256": "e4ec621b21c204bfe8ba61e1ed6a153088bc5993714ea2bcb9a7405c76fde0a5",
+      "bytes": 820
     },
     {
       "version": "current-source",
@@ -184,8 +194,8 @@
       "note": "Existing document preserved during BCM migration.",
       "path": "docs/guides/DEPLOYMENT.md",
       "originalPath": "docs/guides/DEPLOYMENT.md",
-      "sha256": "558d2be9a5b0c27b64ba93e1d2cbd4d454e71c89d2e9c2e174ff896a6766d6fa",
-      "bytes": 7788
+      "sha256": "5c4133ab905d92b77fff50e22343ce385574518a3dd764c10d23afc42db563a0",
+      "bytes": 8130
     },
     {
       "version": "legacy",
@@ -274,6 +284,17 @@
       "originalPath": "docs/history/v1.1.5/CHANGELOG.md",
       "sha256": "f8f35ae6b520fdc017992308322847b987b9bdca4caf6f9d647008608b33e838",
       "bytes": 1709
+    },
+    {
+      "version": "1.1.6",
+      "category": "release",
+      "kind": "report",
+      "frozen": true,
+      "note": "Original published changelog, preserved byte for byte.",
+      "path": "docs/history/v1.1.6/CHANGELOG.md",
+      "originalPath": "CHANGELOG.md",
+      "sha256": "80e519d18bc3a3ddfabb1f7d27317730f60c5a287cba959eb54151a98f7d5fb4",
+      "bytes": 869
     },
     {
       "version": "1.1.3",
@@ -381,8 +402,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/AUTHORING.md",
-      "sha256": "4d75f12c7fd102d621e604c41b6879348b64c4400d456567da724a16dcf9e17e",
-      "bytes": 1274
+      "sha256": "3a425f49aad9e00430014e415e7ccb3e6a16d648e856c753827062f7240f3b21",
+      "bytes": 1610
     },
     {
       "version": "current-source",
@@ -391,8 +412,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/CHANGELOG_GUIDELINES.md",
-      "sha256": "ee791778deee0a438558fc69500277ffe0828eb2c111d45dd9a59e00b95d9122",
-      "bytes": 2248
+      "sha256": "aac84790158349734c7ba5e0dd1bb01634d7fc0f312060d6f8f924396ecda0c0",
+      "bytes": 2584
     },
     {
       "version": "current-source",
@@ -401,8 +422,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/README.md",
-      "sha256": "d754cd39db24be5973af24def83fc385ae1deeb4e0b6931f867753215738ff65",
-      "bytes": 613
+      "sha256": "836dd7bd5a5c5068d038620b2fc22f13084fc0fba3d429d9604322b50d11614e",
+      "bytes": 938
     },
     {
       "version": "current-source",
@@ -411,8 +432,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/RELEASING.md",
-      "sha256": "9274fffc833afe91a6508121e0e70860a9db0c145c0164afc45284a5cc4c2c7c",
-      "bytes": 1680
+      "sha256": "c5d790dc923224936141012ed3775105579fbb3cfdb03519a913ccecdcde995a",
+      "bytes": 2016
     },
     {
       "version": "current-source",
@@ -421,8 +442,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/TEMPLATES.md",
-      "sha256": "96614d4eeae60a34057900d8719d97d397054c21a3c768bb757bb6d83c1afee8",
-      "bytes": 664
+      "sha256": "99ac04baa5e278bdcc6e47df0857e8fa37a8be6e35fea38c1a8c4613094f8656",
+      "bytes": 1000
     },
     {
       "version": "current-source",
@@ -431,8 +452,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/VERSIONING.md",
-      "sha256": "ebc4471238dba0aabc61650dd024e2dd87d02d8974bb696ec90a26c6de0241ba",
-      "bytes": 847
+      "sha256": "b92d8d34b66c6590aa6091f0056e14205109d03fefd7acb1dd359cc48a76badb",
+      "bytes": 1183
     },
     {
       "version": "current-source",
@@ -441,8 +462,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/WORKFLOW.md",
-      "sha256": "e350afe0a2337eafabab50a9e6485d7659623e5b20d5acaa56c2970e5c4e3c80",
-      "bytes": 791
+      "sha256": "33612faeaacb31484595a1546b85368de95f2c6cc860bac954576ffaa490b04c",
+      "bytes": 1127
     },
     {
       "version": "current-source",
@@ -451,8 +472,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/templates/guide.md",
-      "sha256": "ac4df206aa83d75a1627c457012294c30f238e7eef5407b180550e4c0200130b",
-      "bytes": 1258
+      "sha256": "923a51b073fcf43c236ff98d56b9248a390b4b6f0c550482270d0befe49d7f15",
+      "bytes": 1755
     },
     {
       "version": "current-source",
@@ -461,8 +482,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/templates/handoff.md",
-      "sha256": "b466caffb934eb67f334181859f815af9e89f9402203ba7a8f2b4b9669149294",
-      "bytes": 1236
+      "sha256": "15b950423f838cf2f8ad7fa1b42a244e69a6c3148125a4ffd144cfa9e8fcfe9f",
+      "bytes": 1735
     },
     {
       "version": "current-source",
@@ -471,8 +492,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/templates/prompt.md",
-      "sha256": "21211519dfbff8052c8b49f3403a86d6c3b84763dd0ef8b021d197f9016ad386",
-      "bytes": 1081
+      "sha256": "9b14a8d1a8361c64e42ef2d6bc5fc50cad0587f68c118f436c887db9b14a05cd",
+      "bytes": 1579
     },
     {
       "version": "current-source",
@@ -481,8 +502,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/maintainers/templates/report.md",
-      "sha256": "d7e950601829b4554ce519e77aad80244db95b9b88c62642066177c0e8fb8e8f",
-      "bytes": 1078
+      "sha256": "749859c02ee928bf5c923ec4b0fe787006644ff1223e9bfd326b5391bd68b46a",
+      "bytes": 1576
     },
     {
       "version": "current-source",
@@ -521,8 +542,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/prompts/INDEX.md",
-      "sha256": "9b4cc8307b1f683ac4f432fcaee15cf12da4c21637ba1d153ee6e08b4c0afd00",
-      "bytes": 945
+      "sha256": "40a1888d4292a030ae6d72dfc28148e9c880bd36c9e22fe886375e151c9b960c",
+      "bytes": 1622
     },
     {
       "version": "current-source",
@@ -576,6 +597,46 @@
     },
     {
       "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/prompts/v1.1.6/01-release.md",
+      "sha256": "e052c5121c2e69bf0123c25db332d120d2ef225896eacda975dc9489c75cacaf",
+      "bytes": 52
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/prompts/v1.1.6/INDEX.md",
+      "sha256": "3b8097ffee947b41b6700b2154f30f4cbf12e08de0008308629d2f9c2356a20b",
+      "bytes": 321
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/prompts/v1.1.7-dev.1/01-documentation-audit.md",
+      "sha256": "03ee7469618930ef86f9a8d64e985e7abd856e025daeaa200f71ef59d7f80e55",
+      "bytes": 47
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/prompts/v1.1.7-dev.1/INDEX.md",
+      "sha256": "6f41979afe169628fae3bac85ea0f018c0ccc7489c4562c3fde08fa455e97306",
+      "bytes": 336
+    },
+    {
+      "version": "current-source",
       "category": "governance",
       "kind": "guide",
       "frozen": false,
@@ -583,6 +644,16 @@
       "path": "tools/docs/COPYING",
       "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "bytes": 35149
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/check_layout.py",
+      "sha256": "66fed1cbb6dc209c5740af5755d6309876a50e166c41802a5279ac2e56edc9d4",
+      "bytes": 2539
     },
     {
       "version": "current-source",
@@ -601,8 +672,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "tools/docs/manage.py",
-      "sha256": "190e12f1ae3f26c705b4d0ddcb6e73adb2941befed46d6fad1185a94a000ddd4",
-      "bytes": 12201
+      "sha256": "1a27caa3a3898a32de36c0184aa97db60bd1a185801c0e7ba0033295e3097764",
+      "bytes": 12416
     },
     {
       "version": "current-source",
@@ -613,6 +684,26 @@
       "path": "tools/docs/new-document.py",
       "sha256": "9f6294ab0bb3aed6a077513a877ef7ea56b62229e5fd8c03364aa140513b0536",
       "bytes": 4003
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/reader.py",
+      "sha256": "66864ea877926a300e4d38e9f56bff02a2f91d7696580e2e69606019ee2772a4",
+      "bytes": 6183
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/release_title.py",
+      "sha256": "c6b6e1882c5f566f1cf2af3d4808f713b29d21549b365ee3ba6aaab2a241c07e",
+      "bytes": 1924
     },
     {
       "version": "current-source",
