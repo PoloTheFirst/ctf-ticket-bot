@@ -32,12 +32,17 @@ def verify(root: Path) -> None:
         raise ValueError("Link to the published release or handout from README.md")
     for file in GUIDES:
         page = read("docs/" + file)
+        header = page.split("\n\n", 3)
+        url = release.group()
+        tag = url.rsplit("/", 1)[-1]
+        label = "Index" if tag.startswith("handouts-") else "Source"
+        expected = f"[GitHub Latest · {tag}]({url}) · [{label} {version}](../README.md)"
         if (
             not page.startswith('<h1 align="center">')
             or '<p align="center"><a href="../README.md">Home</a>' not in page
             or any(f'href="{name}"' not in page for name in GUIDES if name != file)
-            or release.group() not in page
-            or version not in page
+            or len(header) < 3
+            or header[2] != expected
         ):
             raise ValueError(f"Check navigation, version and release link in docs/{file}")
     if "| Task | Guide |" not in read("docs/README.md"):
