@@ -2,13 +2,13 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.1.5](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5) · [Source 1.1.6-dev.1](../README.md)
+[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.6](../README.md)
 
-## v1.1.5
+## v1.1.6
 
-The ticket bot routes new and edited challenges to private review threads. Questions and bug reports go to the public forum.
+The guide distinguishes private review threads from public support and explains which commands to use at each step.
 
-[Release notes and downloads](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5) · [Tagged files](https://github.com/PoloTheFirst/ctf-ticket-bot/tree/v1.1.5) · [Commit `2d501524`](https://github.com/PoloTheFirst/ctf-ticket-bot/commit/2d501524646127caf9ee1d964402ca12b8f86e43)
+[Release notes and downloads](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Tagged files](https://github.com/PoloTheFirst/ctf-ticket-bot/tree/v1.1.6) · [History](https://github.com/PoloTheFirst/ctf-ticket-bot/commits/v1.1.6/)
 
 ## Getting started
 
@@ -18,9 +18,7 @@ The ticket bot routes new and edited challenges to private review threads. Quest
 
 If an entry has changed since you opened the form, reopen the picker and select the current version.
 
-Source **1.1.6-dev.1** · Build **1010501**
-
-Unreleased source changes are tracked separately from GitHub Latest. Use the tagged files above to reproduce v1.1.5.
+Source **1.1.6** · Build **1010600**
 
 This release has no attached packages. Use the tagged files for a source checkout.
 
@@ -33,9 +31,9 @@ This release has no attached packages. Use the tagged files for a source checkou
 
 Reviewed 2026-12-24 (Asia/Hong_Kong).
 
-### Unreleased 1.1.6-dev.1
+### Release source
 
-Build 1010501 tracks development. See the [v1.1.5 archive](history/v1.1.5/CHANGELOG.md) for the published notes.
+v1.1.6 · Build 1010600. The guide distinguishes private review threads from public support and explains which commands to use at each step.
 
 ### Release identity
 
@@ -51,6 +49,7 @@ The lockfile passes npm audit at the High threshold. The tests use synthetic Dis
 
 ### Next steps
 
-1. Verify the current target before selecting a release.
+1. Run the Worker fixtures, including private routing and error responses.
+2. Check the release title, tagged source, notes and download list against GitHub.
 
 </details>

@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.1.5](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.5) · [Source 1.1.6-dev.1](../README.md)
+[GitHub Latest · v1.1.6](https://github.com/PoloTheFirst/ctf-ticket-bot/releases/tag/v1.1.6) · [Source 1.1.6](../README.md)
 
 Compare source versions, build codes and their supporting records.
 
@@ -18,3 +18,4 @@ Compare source versions, build codes and their supporting records.
 | 1.1.4 | 1010400 | False | Configured release identity. |
 | 1.1.5 | 1010500 | False | Configured release identity. |
 | 1.1.6-dev.1 | 1010501 | True | Unreleased development checkpoint. Distinguish the personal request form from the shared launcher and link the setup and troubleshooting guides. |
+| 1.1.6 | 1010600 | True | The guide distinguishes private review threads from public support and explains which commands to use at each step. |

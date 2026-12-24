@@ -97,7 +97,7 @@ def render_pages(outputs, root):
         data["summary"],
         (
             f"[Release notes and downloads]({release}) · [Tagged files]({base}/tree/{tag}) · "
-            f"[Commit `{commit[:8]}`]({base}/commit/{commit})"
+            f"[History]({base}/commits/{commit}/)"
         ),
         "## Getting started",
         "\n".join(f"{i}. {step}" for i, step in enumerate(data["steps"], 1)),

@@ -1,38 +1,38 @@
-## v1.1.6-dev.1 (2026-12-24)
+## v1.1.6 (2026-12-24)
 
-# Keep installation links on the stable release
+# Follow a ticket from submission to review
 
-The guide identifies the published files separately from the unreleased 1.1.6-dev.1 source.
+The guide distinguishes private review threads from public support and explains which commands to use at each step.
 
-Development notes
------------------
+Release details
+---------------
 
 ### Added
 
-- A byte-for-byte copy of the v1.1.5 changelog is available under the release archive.
+- The documentation directory links to setup, support and recovery.
 
 ### Changed
 
-- The version badge follows the working source. The download link stays on v1.1.5.
+- The version map separates releases from development snapshots.
 
 ### Fixed
 
-- The version registry and source now agree on the next patch and its build code.
+- The release guide and current source now point to the same version.
 
 ### Removed
 
-- The expired comparison window no longer needs a waiver for the old changelog.
+- No user data or supported commands were removed.
 
 ### Tests
 
-- Check the generated catalog, exact release title and version boundaries.
+- Run the Worker fixtures, including private routing and error responses.
 
 ### Verified
 
-- GitHub still lists v1.1.5 as Latest. The archived notes match the tagged source.
+- The version registry, source manifests and build code identify v1.1.6.
 
 ### Known limitations
 
-- The working build is unreleased. Refer to the stable release for supported downloads.
+- Deployment is a separate operation. This release does not change production credentials or stored data.
 
-**Version code/name: 1010501 / 1.1.6-dev.1.**
+**Version code/name: 1010600 / 1.1.6.**
